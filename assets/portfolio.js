@@ -1,64 +1,203 @@
+/* Portfolio: a terminal on a Windows-style desktop. Commands print into #log; projects open as <dialog class="win"> windows. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* ---------- toast ---------- */
-  var toastEl = $('#toast'), toastT;
-  function toast(msg) {
-    toastEl.textContent = msg; toastEl.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  var EMAIL = 'rithvikmukka@gmail.com';
+  var RESUME = 'assets/RithvikMukka_Resume.pdf';
+  var LC = { solved: 38, easy: 28, medium: 10, hard: 0 };
+
+  /* ---------- small builders for terminal output ---------- */
+  function c(cls, t) { return '<span class="c-' + cls + '">' + t + '</span>'; }
+  function cmd(name, label) { return '<button type="button" class="cmd" data-cmd="' + name + '">' + (label || name) + '</button>'; }
+  function opener(id, label) { return '<button type="button" class="openbtn" data-open="' + id + '">' + label + '</button>'; }
+  function ext(url, label) { return '<a href="' + url + '" rel="noopener" target="_blank">' + label + '</a>'; }
+
+  var PROJECTS = [
+    { id: 'sdn', when: 'Oct 2026', title: 'An emergency network that reprograms itself' },
+    { id: 'ev', when: 'Feb 2026', title: 'Slot booking across a cluster of servers' },
+    { id: 'gigcare', when: 'Mar 2026', title: 'Insurance that pays riders when weather stops work' }
+  ];
+  var MORE = [
+    ['Nov 2026', 'Secure medical prescriptions', 'Prescriptions as QR codes that pharmacists verify; AES-256 records and an audit log.', 'https://github.com/Rithvikmukka/Secure-medical-prescription-system'],
+    ['Nov 2026', 'SLAM observatory', 'A dashboard comparing three robot mapping setups on the same recorded run.', 'https://github.com/Rithvikmukka/slam-results-observatory'],
+    ['Oct 2026', 'Safe Safar', 'Aircraft that sense each other, predict conflicts and reroute with A* search.', 'https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system'],
+    ['Feb 2026', 'Crop disease diagnosis', 'An offline-first app that helps farmers identify crop disease and treat it.', 'https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support']
+  ];
+
+  var C = {
+    help: function () {
+      var rows = [
+        ['about', 'Who I am and what I am looking for'],
+        ['projects', 'Main projects; each opens in its own window'],
+        ['more', 'Smaller projects, with links to the code'],
+        ['skills', 'Languages, networking and systems tools'],
+        ['education', 'Degree, award and publication'],
+        ['leetcode', 'Problems solved, by difficulty'],
+        ['resume', 'Download my résumé (PDF)'],
+        ['contact', 'Email, GitHub, LinkedIn, LeetCode'],
+        ['notes', 'Study notes that explain each project in depth'],
+        ['clear', 'Clear the screen']
+      ];
+      return '<div class="tbl">' + rows.map(function (r) { return cmd(r[0]) + '<span>' + r[1] + '</span>'; }).join('') + '</div>' +
+        '\n' + c('muted', 'Tab completes a command. Up and down arrows recall earlier ones.');
+    },
+    about: function () {
+      return '<div class="hello">Rithvik Mukka</div>' +
+        'I build networks and distributed systems, and I test what happens when parts of them fail.\n\n' +
+        c('green', '●') + ' Open to roles in networking, systems and software\n' +
+        '  B.Tech Computer Science, Amrita Vishwa Vidyapeetham, 2023 to 2027\n' +
+        '  Diamond Tier at Guidewire DEVTrails 2026, top 15% of teams\n\n' +
+        '<a class="openbtn" href="' + RESUME + '" download>Download résumé</a>  ' + ext('mailto:' + EMAIL, 'Email me') + '\n\n' +
+        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
+    },
+    projects: function () {
+      return '\n    Directory: C:\\Users\\rithvik\\projects\n\n' +
+        '<div class="tbl dir">' + c('muted', 'Date') + c('muted', 'Name') + c('muted', 'What it is') +
+        PROJECTS.map(function (p) { return '<span>' + p.when + '</span>' + cmd(p.id) + '<span class="c-bright">' + p.title + '</span>'; }).join('') +
+        '</div>\n' + c('muted', 'All three are team projects. Click a name, or type it, to open the case study.')+ '\n' + c('muted', 'Smaller projects: ') + cmd('more');
+    },
+    more: function () {
+      return MORE.map(function (m) { return c('yellow', m[1]) + '  ' + c('muted', m[0]) + '\n  ' + m[2] + '\n  ' + ext(m[3], 'Code on GitHub'); }).join('\n\n');
+    },
+    skills: function () {
+      var g = [
+        ['Languages', 'C++, Python, Go, SQL'],
+        ['Networking', 'TCP/IP, routing and switching, SDN, QoS, OpenFlow'],
+        ['Network tools', 'Mininet, Ryu, Open vSwitch, Wireshark'],
+        ['Distributed systems', 'Consistent hashing, quorum replication, leader election'],
+        ['Everyday tools', 'Linux, Docker, Git']
+      ];
+      return '<div class="tbl">' + g.map(function (r) { return c('blue', r[0]) + '<span>' + r[1] + '</span>'; }).join('') + '</div>';
+    },
+    education: function () {
+      return c('blue', 'B.Tech, Computer Science and Engineering') + '\n  Amrita Vishwa Vidyapeetham, Coimbatore. 2023 to 2027.\n\n' +
+        c('blue', 'Diamond Tier, Guidewire DEVTrails 2026') + '\n  Top 15% of teams, with GigCare. ' + cmd('gigcare', 'Open GigCare') + '\n\n' +
+        c('blue', 'Publication') + '\n  Mood-Based Yoga Asana Recommendations Dataset, IEEE DataPort, 2025.';
+    },
+    leetcode: function () {
+      var max = Math.max(LC.easy, LC.medium, LC.hard, 1);
+      function row(name, n, col) { return '<span>' + name + '</span><span><span class="bar" style="width:' + (n ? Math.max(1, Math.round(n / max * 14)) : 0) + 'em;background:var(--' + col + ')"></span> ' + n + '</span>'; }
+      return c('bright', LC.solved + ' problems solved') + ', in C++\n\n<div class="tbl">' + row('Easy', LC.easy, 'ok') + row('Medium', LC.medium, 'warn') + row('Hard', LC.hard, 'bad') + '</div>\n' +
+        ext('https://leetcode.com/u/rithvikmukka/', 'leetcode.com/u/rithvikmukka') + c('muted', '  (updated daily)');
+    },
+    resume: function () {
+      return 'RithvikMukka_Resume.pdf, one page.\n\n<a class="openbtn" href="' + RESUME + '" download>Download résumé</a>  ' + ext(RESUME, 'Open in a new tab');
+    },
+    contact: function () {
+      return '<div class="tbl">' +
+        c('blue', 'Email') + '<span>' + ext('mailto:' + EMAIL, EMAIL) + '  ' + cmd('copy-email', 'copy') + '</span>' +
+        c('blue', 'GitHub') + ext('https://github.com/Rithvikmukka', 'github.com/Rithvikmukka') +
+        c('blue', 'LinkedIn') + ext('https://www.linkedin.com/in/rithvik-mukka', 'linkedin.com/in/rithvik-mukka') +
+        c('blue', 'LeetCode') + ext('https://leetcode.com/u/rithvikmukka/', 'leetcode.com/u/rithvikmukka') +
+        '</div>\n' + c('muted', 'Email is the quickest way to reach me.');
+    },
+    notes: function () {
+      return 'Study notes explain each project from scratch, with diagrams and likely interview questions.\n' +
+        ext('https://rithvikmukka.github.io/interview-hub/', 'rithvikmukka.github.io/interview-hub');
+    },
+    'copy-email': function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(EMAIL).then(function () { print(c('green', 'Copied ' + EMAIL + ' to the clipboard.')); }, function () { print('Copy it from here: ' + EMAIL); });
+        return null;
+      }
+      return 'Copy it from here: ' + EMAIL;
+    },
+    whoami: function () { return 'rithvik'; },
+    date: function () { return new Date().toString(); }
+  };
+  PROJECTS.forEach(function (p) {
+    C[p.id] = function () { openWin(p.id); return c('muted', 'Opened ' + p.id + '.md in a new window.'); };
+  });
+  var ALIAS = { ls: 'projects', dir: 'projects', cls: 'clear', 'get-help': 'help', '?': 'help', man: 'help', cv: 'resume', 'résumé': 'resume',
+    email: 'contact', mail: 'contact', github: 'contact', linkedin: 'contact', skill: 'skills', edu: 'education', lc: 'leetcode', 'study': 'notes',
+    'gig': 'gigcare', 'gig-care': 'gigcare', 'cat resume.pdf': 'resume', 'whoami.exe': 'whoami', 'get-date': 'date', hi: 'about', hello: 'about' };
+  var NAMES = Object.keys(C).concat(['clear']).filter(function (n) { return n !== 'copy-email'; });
+
+  /* ---------- terminal ---------- */
+  var log = $('#log'), input = $('#in'), screen = $('#screen'), wt = $('#wt');
+  var hist = [], hi = 0;
+  var PS = '<span class="ps">PS C:\\Users\\rithvik&gt;</span> ';
+  function scrollEnd() { screen.scrollTop = screen.scrollHeight; }
+  function print(html) {
+    var d = document.createElement('div'); d.className = 'out'; d.innerHTML = html;
+    log.appendChild(d); scrollEnd(); return d;
   }
-
-  /* ---------- theme (dark by default; the choice is shared with the study notes) ---------- */
-  var themeBtn = $('#theme');
-  function isDark() { return document.documentElement.getAttribute('data-theme') !== 'light'; }
-  function labelTheme() { themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); }
-  function toggleTheme() {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ihub.theme', next); } catch (e) {}
-    labelTheme();
+  function run(raw, quiet) {
+    var text = String(raw).trim();
+    if (!quiet) {
+      var e = document.createElement('div'); e.className = 'echo'; e.innerHTML = PS + '<span class="c-bright">' + esc(text) + '</span>';
+      log.appendChild(e);
+    }
+    if (!text) { scrollEnd(); return; }
+    if (hist[hist.length - 1] !== text) hist.push(text);
+    hi = hist.length;
+    var key = text.toLowerCase().replace(/\s+/g, ' ');
+    if (/^(open|start|cat|type) /.test(key)) key = key.replace(/^\S+ /, '').replace(/\.md$/, '');
+    key = ALIAS[key] || key;
+    if (key === 'clear') { log.innerHTML = ''; return; }
+    if (key === 'exit') { minimise(); return; }
+    var f = C[key];
+    var res = f ? f() : c('red', esc(text) + ' : The term \u2018' + esc(text.split(' ')[0]) + '\u2019 is not recognised as a command.') + '\n' + 'Type ' + cmd('help') + ' to see what you can run.';
+    if (res !== null) print(res);
+    scrollEnd();
   }
-  themeBtn.addEventListener('click', toggleTheme);
-  labelTheme();
-
-  /* ---------- top bar: border once scrolled, highlight the section in view ---------- */
-  var bar = $('#topbar');
-  function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  var navLinks = $$('.nav a[href^="#"]');
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var id = e.target.id;
-        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'work', 'more', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
-  }
-
-  /* ---------- spotlight that follows the cursor on project tiles ---------- */
-  $$('.proj, .mini').forEach(function (t) {
-    t.addEventListener('pointermove', function (ev) {
-      var r = t.getBoundingClientRect();
-      t.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
-      t.style.setProperty('--my', (ev.clientY - r.top) + 'px');
-    });
+  $('#prompt').addEventListener('submit', function (ev) { ev.preventDefault(); var v = input.value; input.value = ''; run(v); });
+  input.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowUp') { ev.preventDefault(); if (hi > 0) { hi--; input.value = hist[hi]; } }
+    else if (ev.key === 'ArrowDown') { ev.preventDefault(); if (hi < hist.length - 1) { hi++; input.value = hist[hi]; } else { hi = hist.length; input.value = ''; } }
+    else if (ev.key === 'Tab' && input.value.trim()) {
+      var v = input.value.trim().toLowerCase(), m = NAMES.filter(function (n) { return n.indexOf(v) === 0; });
+      if (m.length) { ev.preventDefault(); if (m.length === 1) input.value = m[0]; else print(c('muted', m.join('  '))); }
+    }
+    else if (ev.key === 'l' && ev.ctrlKey) { ev.preventDefault(); log.innerHTML = ''; }
+  });
+  // Commands clicked anywhere: chips, taskbar, links inside output.
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-cmd]');
+    if (b) { restore(); run(b.getAttribute('data-cmd')); if (!touch) input.focus({ preventScroll: true }); return; }
+    var o = ev.target.closest && ev.target.closest('[data-open]');
+    if (o) { openWin(o.getAttribute('data-open')); }
+  });
+  // Clicking empty terminal space focuses the prompt, unless text is being selected.
+  screen.addEventListener('mouseup', function (ev) {
+    if (ev.target.closest('a, button') || String(window.getSelection())) return;
+    input.focus({ preventScroll: true });
   });
 
-  /* ---------- copy email ---------- */
-  $$('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () { copyText(b.getAttribute('data-copy')); });
-  });
-  function copyText(t) {
-    var done = function () { toast('Email copied'); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, function () { location.href = 'mailto:' + t; });
-    else location.href = 'mailto:' + t;
+  /* ---------- terminal window controls ---------- */
+  var tbTerm = $('#tb-term'), deskIcon = $('#desk-term');
+  function minimise() { wt.hidden = true; tbTerm.classList.remove('on'); tbTerm.classList.add('open'); }
+  function restore() {
+    if (!wt.hidden) return;
+    wt.hidden = false; tbTerm.classList.add('on'); tbTerm.classList.remove('open');
+    if (!log.children.length) run('about', true);
+    if (!touch) input.focus({ preventScroll: true });
   }
+  $('#wt-min').addEventListener('click', minimise);
+  $('#wt-close').addEventListener('click', function () { minimise(); log.innerHTML = ''; tbTerm.classList.remove('open'); });
+  $('#wt-max').addEventListener('click', function () {
+    var m = wt.classList.toggle('max');
+    this.setAttribute('aria-label', m ? 'Restore terminal' : 'Maximise terminal');
+  });
+  $('.wt-bar').addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && window.innerWidth > 700) $('#wt-max').click(); });
+  $('#new-tab').addEventListener('click', function () { log.innerHTML = ''; run('help'); });
+  $('#tab-menu').addEventListener('click', function () { run('help'); });
+  tbTerm.addEventListener('click', function () { wt.hidden ? restore() : minimise(); });
+  deskIcon.addEventListener('click', restore);
+
+  /* ---------- clock ---------- */
+  function tick() {
+    var d = new Date();
+    $('#clk-t').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    $('#clk-d').textContent = d.toLocaleDateString();
+  }
+  tick(); setInterval(tick, 20000);
 
   /* ---------- sequence chart: two cars, one slot ---------- */
   // Lanes: 0 Car A, 1 Server 2, 2 Server 1 (owns the slot), 3 Server 3, 4 Car B.
@@ -222,37 +361,57 @@
   $$('#demo [data-sc]').forEach(function (b) { b.addEventListener('click', function () { setScenario(b.getAttribute('data-sc'), true); }); });
   $('#replay').addEventListener('click', function () { draw(!reduce); });
   var rt, lastW = 0;
-  window.addEventListener('resize', function () {
-    clearTimeout(rt);
-    rt = setTimeout(function () { if (chart.clientWidth && chart.clientWidth !== lastW) { lastW = chart.clientWidth; draw(false); } }, 150);
-  });
+  function redrawIfResized() { if (chart.clientWidth && chart.clientWidth !== lastW) { lastW = chart.clientWidth; draw(false); } }
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redrawIfResized, 150); });
 
-  /* ---------- case-study sheets ---------- */
-  var SHEETS = { sdn: $('#sheet-sdn'), ev: $('#sheet-ev'), gigcare: $('#sheet-gigcare') };
+  /* ---------- project windows ---------- */
+  var WINS = { sdn: $('#win-sdn'), ev: $('#win-ev'), gigcare: $('#win-gigcare') };
   var lastFocus = null;
-  function openSheet(id) {
-    var d = SHEETS[id]; if (!d || d.open) return;
+  function openWin(id) {
+    var d = WINS[id]; if (!d || d.open) return;
     $$('dialog[open]').forEach(function (o) { o.close(); });
     lastFocus = document.activeElement;
-    d.showModal(); d.scrollTop = 0;
-    document.documentElement.style.overflow = 'hidden';
+    d.style.translate = ''; d.classList.remove('max');
+    d.showModal(); var wb = $('.win-body', d); wb.scrollTop = 0; wb.focus({ preventScroll: true });
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
     if (id === 'ev') { lastW = chart.clientWidth; draw(!reduce); }
   }
-  Object.keys(SHEETS).forEach(function (id) {
-    var d = SHEETS[id];
+  Object.keys(WINS).forEach(function (id) {
+    var d = WINS[id];
     d.addEventListener('close', function () {
-      document.documentElement.style.overflow = '';
       if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus && !touch) lastFocus.focus({ preventScroll: true });
     });
     d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
     $$('[data-close]', d).forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
+    var maxBtn = $('[data-max]', d);
+    function toggleMax() {
+      var m = d.classList.toggle('max');
+      maxBtn.setAttribute('aria-label', m ? 'Restore' : 'Maximise');
+      if (id === 'ev') setTimeout(redrawIfResized, 30);
+    }
+    maxBtn.addEventListener('click', toggleMax);
+    // Drag a window by its title bar, as on a desktop.
+    var bar = $('.win-bar', d), sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+    bar.addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && window.innerWidth > 700) toggleMax(); });
+    bar.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || ev.target.closest('button') || d.classList.contains('max') || window.innerWidth <= 700) return;
+      var t = (d.style.translate || '0px 0px').split(' ');
+      ox = parseFloat(t[0]) || 0; oy = parseFloat(t[1]) || 0; sx = ev.clientX; sy = ev.clientY; dragging = true;
+      bar.setPointerCapture(ev.pointerId);
+    });
+    bar.addEventListener('pointermove', function (ev) {
+      if (!dragging) return;
+      var cur = parseFloat((d.style.translate || '0px 0px').split(' ')[1]) || 0;
+      var baseTop = d.getBoundingClientRect().top - cur; // where the window sits with no drag
+      var nx = ox + ev.clientX - sx, ny = Math.max(oy + ev.clientY - sy, -baseTop);
+      d.style.translate = nx + 'px ' + ny + 'px';
+    });
+    bar.addEventListener('pointerup', function () { dragging = false; });
+    bar.addEventListener('pointercancel', function () { dragging = false; });
   });
-  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openSheet(b.getAttribute('data-open')); }); });
-  function fromHash() { var h = location.hash.slice(1); if (SHEETS[h]) openSheet(h); }
+  function fromHash() { var h = location.hash.slice(1); if (WINS[h]) openWin(h); }
   window.addEventListener('hashchange', fromHash);
-  fromHash();
 
   /* ---------- SDN: normal vs evacuation ---------- */
   var sdn = $('#sdnfig');
@@ -278,16 +437,16 @@
     fake: {
       st: ['ok', 'ok', 'stop', 'skip', 'skip', 'skip'],
       tx: [honest[0], honest[1],
-        'GPS says the phone is moving at 25 km/h, but its motion sensor says it hasn\u2019t moved. That\u2019s the fake-GPS signature, so the claim is denied here.',
+        'GPS says the phone is moving at 25 km/h, but its motion sensor says it hasn’t moved. That’s the fake-GPS signature, so the claim is denied here.',
         'Not reached.', 'Not reached. The model never sees this claim.', 'Nothing is paid.']
     }
   };
   function showClaim(k, animate) {
-    var c = GC[k];
+    var cl = GC[k];
     steps.forEach(function (li, i) {
-      li.className = c.st[i] + (animate ? ' lit' : '');
+      li.className = cl.st[i] + (animate ? ' lit' : '');
       li.style.setProperty('--at', (i * 220) + 'ms');
-      li.querySelector('span').textContent = c.tx[i];
+      li.querySelector('span').textContent = cl.tx[i];
       if (animate) { li.style.animation = 'none'; void li.offsetWidth; li.style.animation = ''; }
     });
   }
@@ -299,75 +458,23 @@
   });
   showClaim('honest', false);
 
-  /* ---------- command menu ---------- */
-  var pal = $('#palette'), q = $('#pal-q'), list = $('#pal-list');
-  function go(hash) { return function () { pal.close(); var el = document.querySelector(hash); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }; }
-  function link(url) { return function () { pal.close(); window.open(url, '_blank', 'noopener'); }; }
-  var CMDS = [
-    { g: 'Projects', t: 'Emergency network (SDN)', k: 'sdn ryu openflow mininet network', i: 'arrow', run: function () { pal.close(); openSheet('sdn'); } },
-    { g: 'Projects', t: 'Slot booking cluster (EV)', k: 'ev go distributed quorum booking', i: 'arrow', run: function () { pal.close(); openSheet('ev'); } },
-    { g: 'Projects', t: 'GigCare insurance', k: 'gigcare insurance fraud xgboost react', i: 'arrow', run: function () { pal.close(); openSheet('gigcare'); } },
-    { g: 'Projects', t: 'More projects', k: 'prescription slam safe safar crop', i: 'arrow', run: go('#more') },
-    { g: 'Actions', t: 'Download résumé', k: 'resume cv pdf', i: 'download', run: function () { pal.close(); location.href = 'assets/RithvikMukka_Resume.pdf'; } },
-    { g: 'Actions', t: 'Copy email address', k: 'email mail contact', i: 'mail', hint: 'rithvikmukka@gmail.com', run: function () { pal.close(); copyText('rithvikmukka@gmail.com'); } },
-    { g: 'Actions', t: 'Switch light or dark', k: 'theme dark light mode', i: 'sun', run: function () { toggleTheme(); } },
-    { g: 'Links', t: 'GitHub', k: 'github code', i: 'github', hint: 'Rithvikmukka', run: link('https://github.com/Rithvikmukka') },
-    { g: 'Links', t: 'LinkedIn', k: 'linkedin', i: 'linkedin', run: link('https://www.linkedin.com/in/rithvik-mukka') },
-    { g: 'Links', t: 'LeetCode', k: 'leetcode dsa', i: 'leetcode', run: link('https://leetcode.com/u/rithvikmukka/') },
-    { g: 'Links', t: 'Study notes', k: 'notes interview explained', i: 'arrow', run: link('https://rithvikmukka.github.io/interview-hub/') },
-    { g: 'Go to', t: 'Overview', k: 'top home about education', i: 'arrow', run: go('#top') },
-    { g: 'Go to', t: 'Contact', k: 'contact hire', i: 'mail', run: go('#contact') }
-  ];
-  var shown = [], sel = 0;
-  function render() {
-    var term = q.value.trim().toLowerCase();
-    shown = CMDS.filter(function (c) { return !term || (c.t + ' ' + c.k + ' ' + c.g).toLowerCase().indexOf(term) >= 0; });
-    if (sel >= shown.length) sel = 0;
-    list.innerHTML = '';
-    if (!shown.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'Nothing matches \u201c' + q.value + '\u201d.'; list.appendChild(e); return; }
-    var lastG = '';
-    shown.forEach(function (c, i) {
-      if (c.g !== lastG) { var h = document.createElement('li'); h.className = 'gh'; h.setAttribute('role', 'presentation'); h.textContent = c.g; list.appendChild(h); lastG = c.g; }
-      var li = document.createElement('li');
-      li.className = 'item'; li.id = 'pal-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i === sel));
-      li.innerHTML = '<svg class="ic"><use href="#i-' + c.i + '"/></svg><span></span>' + (c.hint ? '<span class="hint"></span>' : '');
-      li.children[1].textContent = c.t; if (c.hint) li.children[2].textContent = c.hint;
-      li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; mark(); } });
-      li.addEventListener('click', function () { c.run(); });
-      list.appendChild(li);
-    });
-    q.setAttribute('aria-activedescendant', 'pal-' + sel);
+  /* ---------- LeetCode counts (data/leetcode.json is refreshed daily by a GitHub Action) ---------- */
+  if (window.fetch) {
+    fetch('data/leetcode.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && typeof d.solved === 'number') LC = d;
+    }).catch(function () {});
   }
-  function mark() {
-    $$('.item', list).forEach(function (li, i) { li.setAttribute('aria-selected', String(i === sel)); });
-    q.setAttribute('aria-activedescendant', 'pal-' + sel);
-    var cur = $('#pal-' + sel); if (cur) cur.scrollIntoView({ block: 'nearest' });
-  }
-  function openPalette() { if (pal.open) return; $$('dialog[open]').forEach(function (o) { o.close(); }); q.value = ''; sel = 0; render(); pal.showModal(); q.focus(); }
-  $('#open-palette').addEventListener('click', openPalette);
-  q.addEventListener('input', function () { sel = 0; render(); });
-  q.addEventListener('keydown', function (ev) {
-    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (shown.length) { sel = (sel + 1) % shown.length; mark(); } }
-    else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (shown.length) { sel = (sel - 1 + shown.length) % shown.length; mark(); } }
-    else if (ev.key === 'Enter') { ev.preventDefault(); if (shown[sel]) shown[sel].run(); }
-  });
-  pal.addEventListener('click', function (ev) { if (ev.target === pal) pal.close(); });
-  document.addEventListener('keydown', function (ev) {
-    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target && ev.target.tagName) || '');
-    if ((ev.key === 'k' || ev.key === 'K') && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); pal.open ? pal.close() : openPalette(); }
-    else if (ev.key === '/' && !typing && !pal.open) { ev.preventDefault(); openPalette(); }
-  });
-  if (/Mac|iPhone|iPad/.test(navigator.platform || '')) { var kb = $('.search kbd'); if (kb) kb.textContent = '\u2318K'; }
-})();
 
-/* ---------- LeetCode counts (data/leetcode.json is refreshed daily by a GitHub Action) ---------- */
-(function () {
-  'use strict';
-  if (!window.fetch) return;
-  fetch('data/leetcode.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || typeof d.solved !== 'number') return;
-    var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
-    set('lc-solved', d.solved); set('lc-easy', d.easy); set('lc-med', d.medium); set('lc-hard', d.hard);
-    [['lc-e', d.easy], ['lc-m', d.medium], ['lc-h', d.hard]].forEach(function (p) { var el = document.getElementById(p[0]); if (el) el.style.flexGrow = p[1]; });
-  }).catch(function () {});
+  /* ---------- start: type "about" once, then hand over ---------- */
+  function boot() {
+    print(c('muted', 'Portfolio shell. Type ') + cmd('help') + c('muted', ' or click a command below.'));
+    var word = 'about', i = 0;
+    if (reduce) { run(word); return done(); }
+    (function type() {
+      if (i <= word.length) { input.value = word.slice(0, i++); setTimeout(type, i === 1 ? 350 : 70); return; }
+      input.value = ''; run(word); done();
+    })();
+    function done() { if (!touch) input.focus({ preventScroll: true }); fromHash(); }
+  }
+  boot();
 })();

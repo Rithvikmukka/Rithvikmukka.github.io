@@ -1,29 +1,31 @@
 # Portfolio: design rules
 
-Read this before changing anything visual. Load the `frontend-design` skill first, and check every change with Playwright screenshots at 1440px and 390px, in dark and light mode.
+Read this before changing anything visual. Load the `frontend-design` skill first, and check every change with Playwright screenshots at 1440px and 390px.
 
 ## Concept
-A developer-tool interface (in the spirit of Linear, Raycast and Vercel), not a scrolling document.
-- **Overview is a bento grid** of 7 tiles: intro, find me, award, education, LeetCode, publication, stack. Keep 6 to 9 tiles. The DOM order is the phone reading order; desktop placement uses `grid-template-areas`.
-- **Projects are tiles that open side sheets** (`<dialog class="sheet">`, deep-linkable as `#sdn`, `#ev`, `#gigcare`). Long content lives in sheets, never on the main page.
-- **Command menu** (`Ctrl/⌘ K`, `/`, or the Search/Menu button) is the main navigation on phones.
-- No network imagery in the UI chrome. Diagrams of a project belong only inside that project's sheet.
+An interactive terminal on a Windows-style desktop.
+- **The terminal is the page.** A Windows Terminal-style window (tab strip, minimise/maximise/close, `PS C:\Users\rithvik>` prompt) sits on an original blue gradient wallpaper. On load it types `about` once, then hands over to the visitor.
+- **Commands** live in the `C` object in `assets/portfolio.js` (`help`, `about`, `projects`, `more`, `skills`, `education`, `leetcode`, `resume`, `contact`, `notes`, `clear`, plus aliases in `ALIAS`). Every command is also reachable by clicking: the chip row under the screen, `[data-cmd]` buttons inside output, and the taskbar. Nobody has to type.
+- **Projects open as windows** (`<dialog class="win" id="win-sdn|ev|gigcare">`, deep-linkable as `#sdn`, `#ev`, `#gigcare`). Windows can be dragged by the title bar, maximised (button or double-click) and closed. Long content and the interactive figures live in these windows.
+- **Taskbar** (centred icons, tray with "Open to roles" and a clock) is the site navigation. Desktop icons on the left appear only on wide screens.
+- On phones (≤700px) the terminal and windows fill the screen above the taskbar; dragging and maximise are off.
+- Only the dark theme exists in this design.
 
-## Tokens (all in `assets/portfolio.css`, `:root` and `[data-theme="light"]`)
-- Dark is the default. Light is opt-in, stored in `localStorage['ihub.theme']` (shared with the study notes).
-- Colours: `--bg`, `--tile`, `--tile-2`, `--line`, `--line-2`, `--text`, `--muted`, `--faint`, one accent `--accent` (soft blue) with `--accent-ink`, and status colours `--ok`, `--warn`, `--bad` used only for state.
-- Type: Geist for everything; Geist Mono only for keyboard keys. Self-hosted in `assets/fonts/`.
-- Radius: tiles `20px`, controls `10px`, chips `8px`, pills `999px`.
-- Depth comes from the top glow and dot grid on `body::before` and the accent glow in the intro and contact tiles, not from shadows on every tile.
+## Tokens (all in `assets/portfolio.css`, `:root`)
+- Chrome: `--wall`, `--chrome`, `--term`, `--edge`, `--close` (the red close-button hover).
+- Shared: `--bg`, `--tile`, `--tile-2`, `--line`, `--line-2`, `--text`, `--muted`, `--faint`, accent `--accent` (#60cdff) with `--accent-ink`, and `--ok`, `--warn`, `--bad`, `--mag`.
+- Terminal colours use classes `.c-blue`, `.c-green`, `.c-yellow`, `.c-red`, `.c-mag`, `.c-muted`, `.c-bright`.
+- Type: Cascadia Code (terminal, self-hosted) and the system Segoe UI Variable for window chrome, with Geist as the fallback for non-Windows visitors.
+- Radius: windows `8px`, controls `4px`.
 
 ## Components
-`.tile`, `.btn` / `.btn-primary` / `.btn-soft`, `.icon-btn`, `.seg` (segmented control), `.chips`, `.rows` (link list), `.preview` (inset figure inside a project tile), `.panel` (figure inside a sheet). Icons come from the inline sprite at the top of `index.html` (`<use href="#i-name"/>`; Bootstrap Icons, MIT, and Simple Icons, CC0).
+`.wt` (terminal window), `.out` / `.echo` (output lines), `.tbl` (two-column output; `.tbl.dir` for the project listing), `.cmd` (clickable command), `.openbtn` (primary action in output), `.win` (project window), `.tb` (taskbar button, with `data-tip` tooltip), `.desk-icon`, `.seg`, `.chips`, `.panel`. Icons come from the inline sprite at the top of `index.html` (`<use href="#i-name"/>`; Bootstrap Icons, MIT, and Simple Icons, CC0).
 
 ## Avoid
-- All-caps labels, eyebrow text above headings, numbered section markers, middle-dot meta strings.
-- Arrows typed into link text. Use the `#i-arrow` icon where an external link needs a cue.
-- New colours or font sizes written inline. Add a token instead.
-- Hover lift or fade-in on every element. Motion is for the status dot, the sheet and menu opening, and the figures responding to clicks.
+- Copying real Microsoft artwork, logos or the Windows wallpaper. The look is Windows-inspired, built from our own shapes and gradients.
+- Network imagery in the chrome. Diagrams belong only inside a project window.
+- Motion beyond the one start-up typing moment, window opening, and the figures responding to clicks.
+- New colours written inline. Add a token instead.
 
 ## Facts
 All projects are presented as team collaborations: "Team project", "What we built". Don't claim individual contributions such as "my part", "I wrote" or commit counts.
