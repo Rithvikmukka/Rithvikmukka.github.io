@@ -5,8 +5,8 @@ Read this before changing anything visual. Load the `frontend-design` skill firs
 ## Concept
 An interactive terminal on a Windows-style desktop.
 - **The terminal is the page.** A Windows Terminal-style window (tab strip, minimise/maximise/close, `PS C:\Users\rithvik>` prompt) sits on an original blue gradient wallpaper. On load it types `about` once, then hands over to the visitor.
-- **Commands** live in the `C` object in `assets/portfolio.js` (`help`, `about`, `projects`, `more`, `skills`, `education`, `leetcode`, `resume`, `contact`, `notes`, `clear`, plus aliases in `ALIAS`). Every command is also reachable by clicking: the chip row under the screen, `[data-cmd]` buttons inside output, and the taskbar. Nobody has to type.
-- **Projects open as windows** (`<dialog class="win" id="win-sdn|ev|gigcare">`, deep-linkable as `#sdn`, `#ev`, `#gigcare`). Windows can be dragged by the title bar, maximised (button or double-click) and closed. Long content and the interactive figures live in these windows.
+- **Commands** live in the `C` object in `assets/portfolio.js` (`help`, `about`, `projects`, `slam`, `skills`, `education`, `leetcode`, `resume`, `contact`, `notes`, `clear`, plus aliases in `ALIAS`). Every command is also reachable by clicking: the chip row under the screen, `[data-cmd]` buttons inside output, and the taskbar. Nobody has to type.
+- **Projects open as windows** (`<dialog class="win" id="win-<id>">`, deep-linkable as `#<id>`). The list is `FINAL` (the final-year SLAM project, shown first) and `PROJECTS` in `assets/portfolio.js`; each id needs a matching window in `index.html`. Ids: `slam`, `prescriptions`, `sdn`, `safesafar`, `gigcare`, `ev`, `crop`. Windows can be dragged by the title bar, maximised (button or double-click) and closed. Long content and the interactive figures live in these windows.
 - **Taskbar** (centred icons, tray with "Open to roles" and a clock) is the site navigation. Desktop icons on the left appear only on wide screens.
 - On phones (≤700px) the terminal and windows fill the screen above the taskbar; dragging and maximise are off.
 - Only the dark theme exists in this design.

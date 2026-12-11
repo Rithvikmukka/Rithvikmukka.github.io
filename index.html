@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rithvik Mukka</title>
-<meta name="description" content="Rithvik Mukka, Computer Science student graduating 2027. Projects in software-defined networking, distributed systems and parametric insurance.">
+<meta name="description" content="Rithvik Mukka, Computer Science student graduating 2027. Final-year project on multi-robot SLAM; team projects in software-defined networking, distributed systems, insurance, multi-agent AI and security.">
 <meta name="theme-color" content="#0b1626">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%2360cdff' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23cccccc' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -51,7 +51,7 @@
       <div id="log" role="log" aria-live="polite">
         <noscript>
           <div class="out"><b>Rithvik Mukka</b>. I build networks and distributed systems, and I test what happens when parts of them fail. Open to roles in networking, systems and software; graduating 2027.
-Projects: an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), and GigCare, insurance that pays delivery riders when weather stops work (Diamond Tier, Guidewire DEVTrails 2026).
+Final-year project: comparing multi-robot SLAM systems. Team projects: an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), and GigCare, insurance that pays delivery riders when weather stops work (Diamond Tier, Guidewire DEVTrails 2026), decentralised aircraft collision avoidance, verifiable prescriptions and an offline crop-disease app.
 Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This terminal needs JavaScript to take commands.</div>
         </noscript>
       </div>
@@ -64,6 +64,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
 
     <div class="wt-chips" role="toolbar" aria-label="Commands">
       <button type="button" data-cmd="about">about</button>
+      <button type="button" data-cmd="slam">final-year</button>
       <button type="button" data-cmd="projects">projects</button>
       <button type="button" data-cmd="skills">skills</button>
       <button type="button" data-cmd="leetcode">leetcode</button>
@@ -245,6 +246,117 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
       <a class="btn" href="https://github.com/Harvey-08/GigCare" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
     </div>
     </div>
+</dialog>
+
+<dialog class="win" id="win-slam" aria-labelledby="slam-title">
+  <div class="win-bar">
+    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">slam.md</span>
+    <div class="caps"><button type="button" class="cap" data-close aria-label="Minimise"><svg class="ic"><use href="#i-min"/></svg></button><button type="button" class="cap" data-max aria-label="Maximise"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="cap x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="win-body" tabindex="-1">
+    <h2 id="slam-title">Comparing multi-robot SLAM systems</h2>
+    <ul class="chips meta"><li>Final-year project</li><li>2026 to 2027</li><li>In progress</li><li>Team project</li></ul>
+    <p class="sheet-lead">SLAM is how a robot works out where it is while building a map of its surroundings. We record one robot journey in the Webots simulator, replay exactly the same input to several SLAM systems one at a time, and measure what each one produces: whether it gives usable output at all, how far its estimates drift, and what it costs in memory, CPU and time.</p>
+    <h3>What we built</h3>
+    <ul class="list">
+      <li>A replay test bench. The journey is saved once, so every system and every repeat sees identical input, and the input that came before a failure is kept for review.</li>
+      <li>A study design of 90 trials: ten inputs, three systems and three repetitions each, including a 30-minute endurance run. The first completed study compared DVM, COVINS and a custom SLAM.</li>
+      <li>SLAM Observatory, a public read-only dashboard. The research laptop publishes results about every five minutes; camera footage, raw maps and controls stay private.</li>
+      <li>Robot setup: the bStem robot board (ARM, Ubuntu 12.04) runs its own Wi-Fi hotspot, so a phone can connect over SSH with no laptop or router. It starts on power-on, and the installer keeps backups for a clean rollback.</li>
+      <li>Background study of multi-robot SLAM systems: D2-SLAM, DOOR-SLAM, Kimera-Multi and COVINS.</li>
+    </ul>
+    <h3>Where it stands</h3>
+    <ul class="list">
+      <li>The comparison method and dashboard are working. A longer two-robot endurance recording with D2-SLAM is the next step.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>Webots</li><li>Stereo cameras</li><li>COVINS</li><li>D2-SLAM</li><li>Linux</li><li>hostapd</li><li>dnsmasq</li><li>JavaScript</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://github.com/Kanishk-Rungta/Final-Year-Project" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Project repository</a>
+      <a class="btn" href="https://github.com/Rithvikmukka/slam-results-observatory" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>SLAM Observatory code</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win" id="win-safesafar" aria-labelledby="safesafar-title">
+  <div class="win-bar">
+    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">safesafar.md</span>
+    <div class="caps"><button type="button" class="cap" data-close aria-label="Minimise"><svg class="ic"><use href="#i-min"/></svg></button><button type="button" class="cap" data-max aria-label="Maximise"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="cap x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="win-body" tabindex="-1">
+    <h2 id="safesafar-title">Aircraft that avoid each other with no central controller</h2>
+    <ul class="chips meta"><li>October 2026</li><li>Team project</li><li>Foundations of AI case study</li></ul>
+    <p class="sheet-lead">A simulated airspace where every aircraft is an independent agent. Each one senses nearby traffic, predicts conflicts a few seconds before they happen, and agrees a safe reroute with the aircraft around it, without a central controller telling it what to do.</p>
+    <h3>What we built</h3>
+    <ul class="list">
+      <li>Conflict prediction that projects every aircraft 2, 4, 6 and 8 seconds ahead, using a forward radar cone plus a safety bubble all round.</li>
+      <li>Negotiation: aircraft in conflict are grouped, ranked by a priority score from fuel urgency and weight, and the lower-priority aircraft give way. Equal scores are settled by aircraft ID, so nobody deadlocks.</li>
+      <li>Rerouting with A* search over a graph of waypoints, where routes near a conflict cost more. A new route is checked against all other traffic before it is accepted.</li>
+      <li>A holding pattern for when no safe route exists: the aircraft circles and tries again next cycle.</li>
+      <li>Five scenarios to replay, from a head-on pair to a three-way bottleneck, with speed controls and a live telemetry panel for any aircraft.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>JavaScript</li><li>HTML canvas</li><li>A* search</li><li>Union-find</li><li>Multi-agent systems</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win" id="win-prescriptions" aria-labelledby="prescriptions-title">
+  <div class="win-bar">
+    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">prescriptions.md</span>
+    <div class="caps"><button type="button" class="cap" data-close aria-label="Minimise"><svg class="ic"><use href="#i-min"/></svg></button><button type="button" class="cap" data-max aria-label="Maximise"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="cap x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="win-body" tabindex="-1">
+    <h2 id="prescriptions-title">Prescriptions that a pharmacist can verify</h2>
+    <ul class="chips meta"><li>November 2026</li><li>Team project</li><li>Cyber security course project</li></ul>
+    <p class="sheet-lead">A doctor writes a prescription and the app turns it into a QR code. The pharmacist submits the code to decrypt the prescription and check it has not been altered, and the patient gets a read-only view. Every creation and check is written to an audit log.</p>
+    <h3>What we built</h3>
+    <ul class="list">
+      <li>Three roles with their own screens, protected by route guards: doctor, pharmacist and patient.</li>
+      <li>Sign-in with salted PBKDF2 password hashes, followed by a one-time code that expires and allows only a few attempts.</li>
+      <li>Prescriptions encrypted with AES; the QR code carries the prescription ID and a verification value.</li>
+      <li>An audit log of every prescription created and every verification.</li>
+    </ul>
+    <h3>Known limits</h3>
+    <ul class="list">
+      <li>It is a teaching prototype: everything runs in the browser and is stored locally. A real system would need server-side checks, proper key management, digital signatures and a real OTP service. The README lists these.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>CryptoJS</li><li>SJCL</li><li>QR codes</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://github.com/Rithvikmukka/Secure-medical-prescription-system" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="win" id="win-crop" aria-labelledby="crop-title">
+  <div class="win-bar">
+    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">crop.md</span>
+    <div class="caps"><button type="button" class="cap" data-close aria-label="Minimise"><svg class="ic"><use href="#i-min"/></svg></button><button type="button" class="cap" data-max aria-label="Maximise"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="cap x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  </div>
+  <div class="win-body" tabindex="-1">
+    <h2 id="crop-title">Crop disease help that works without internet</h2>
+    <ul class="chips meta"><li>February 2026</li><li>Team project</li><li>In progress</li></ul>
+    <p class="sheet-lead">An installable web app for farmers. They photograph or film a diseased crop and submit it for diagnosis. With no signal, the submission is saved on the phone and uploaded automatically when the connection comes back.</p>
+    <h3>What we built</h3>
+    <ul class="list">
+      <li>Capture a photo, a video of up to 10 seconds, or pick from the gallery, then preview before sending.</li>
+      <li>An offline queue in IndexedDB that syncs on reconnect, avoids duplicate uploads and retries up to three times.</li>
+      <li>Spoken guidance in English and Hindi on every screen.</li>
+      <li>Large, high-contrast buttons that are easy to use outdoors in sunlight.</li>
+    </ul>
+    <h3>Where it stands</h3>
+    <ul class="list">
+      <li>The first sprint, the farmer app, is built. The diagnosis model and the server it uploads to are next; the upload is mocked for now.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>React 18</li><li>Progressive web app</li><li>Service worker</li><li>IndexedDB</li><li>Web Speech API</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
 </dialog>
 
 <script src="assets/portfolio.js"></script>

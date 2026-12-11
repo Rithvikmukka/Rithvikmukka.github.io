@@ -18,24 +18,23 @@
   function opener(id, label) { return '<button type="button" class="openbtn" data-open="' + id + '">' + label + '</button>'; }
   function ext(url, label) { return '<a href="' + url + '" rel="noopener" target="_blank">' + label + '</a>'; }
 
+  var FINAL = { id: 'slam', when: '2026–27', title: 'Comparing multi-robot SLAM systems' };
   var PROJECTS = [
+    { id: 'prescriptions', when: 'Nov 2026', title: 'Prescriptions that a pharmacist can verify' },
     { id: 'sdn', when: 'Oct 2026', title: 'An emergency network that reprograms itself' },
+    { id: 'safesafar', when: 'Oct 2026', title: 'Aircraft that avoid each other with no central controller' },
+    { id: 'gigcare', when: 'Mar 2026', title: 'Insurance that pays riders when weather stops work' },
     { id: 'ev', when: 'Feb 2026', title: 'Slot booking across a cluster of servers' },
-    { id: 'gigcare', when: 'Mar 2026', title: 'Insurance that pays riders when weather stops work' }
+    { id: 'crop', when: 'Feb 2026', title: 'Crop disease help that works without internet' }
   ];
-  var MORE = [
-    ['Nov 2026', 'Secure medical prescriptions', 'Prescriptions as QR codes that pharmacists verify; AES-256 records and an audit log.', 'https://github.com/Rithvikmukka/Secure-medical-prescription-system'],
-    ['Nov 2026', 'SLAM observatory', 'A dashboard comparing three robot mapping setups on the same recorded run.', 'https://github.com/Rithvikmukka/slam-results-observatory'],
-    ['Oct 2026', 'Safe Safar', 'Aircraft that sense each other, predict conflicts and reroute with A* search.', 'https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system'],
-    ['Feb 2026', 'Crop disease diagnosis', 'An offline-first app that helps farmers identify crop disease and treat it.', 'https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support']
-  ];
+  var ALL = [FINAL].concat(PROJECTS);
 
   var C = {
     help: function () {
       var rows = [
         ['about', 'Who I am and what I am looking for'],
-        ['projects', 'Main projects; each opens in its own window'],
-        ['more', 'Smaller projects, with links to the code'],
+        ['projects', 'All projects; each opens in its own window'],
+        ['slam', 'My final-year project'],
         ['skills', 'Languages, networking and systems tools'],
         ['education', 'Degree, award and publication'],
         ['leetcode', 'Problems solved, by difficulty'],
@@ -52,18 +51,17 @@
         'I build networks and distributed systems, and I test what happens when parts of them fail.\n\n' +
         c('green', '●') + ' Open to roles in networking, systems and software\n' +
         '  B.Tech Computer Science, Amrita Vishwa Vidyapeetham, 2023 to 2027\n' +
+        '  Final-year project: comparing multi-robot SLAM systems\n' +
         '  Diamond Tier at Guidewire DEVTrails 2026, top 15% of teams\n\n' +
         '<a class="openbtn" href="' + RESUME + '" download>Download résumé</a>  ' + ext('mailto:' + EMAIL, 'Email me') + '\n\n' +
-        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
+        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('slam', 'final-year project') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
     },
     projects: function () {
+      function row(p) { return '<span>' + p.when + '</span>' + cmd(p.id) + '<span class="c-bright">' + p.title + '</span>'; }
       return '\n    Directory: C:\\Users\\rithvik\\projects\n\n' +
-        '<div class="tbl dir">' + c('muted', 'Date') + c('muted', 'Name') + c('muted', 'What it is') +
-        PROJECTS.map(function (p) { return '<span>' + p.when + '</span>' + cmd(p.id) + '<span class="c-bright">' + p.title + '</span>'; }).join('') +
-        '</div>\n' + c('muted', 'All three are team projects. Click a name, or type it, to open the case study.')+ '\n' + c('muted', 'Smaller projects: ') + cmd('more');
-    },
-    more: function () {
-      return MORE.map(function (m) { return c('yellow', m[1]) + '  ' + c('muted', m[0]) + '\n  ' + m[2] + '\n  ' + ext(m[3], 'Code on GitHub'); }).join('\n\n');
+        c('blue', 'Final-year project, in progress') + '\n<div class="tbl dir">' + row(FINAL) + '</div>\n' +
+        c('blue', 'Team projects') + '\n<div class="tbl dir">' + PROJECTS.map(row).join('') + '</div>\n' +
+        c('muted', 'All of these are team projects. Click a name, or type it, to open it in a window.');
     },
     skills: function () {
       var g = [
@@ -111,10 +109,10 @@
     whoami: function () { return 'rithvik'; },
     date: function () { return new Date().toString(); }
   };
-  PROJECTS.forEach(function (p) {
+  ALL.forEach(function (p) {
     C[p.id] = function () { openWin(p.id); return c('muted', 'Opened ' + p.id + '.md in a new window.'); };
   });
-  var ALIAS = { ls: 'projects', dir: 'projects', cls: 'clear', 'get-help': 'help', '?': 'help', man: 'help', cv: 'resume', 'résumé': 'resume',
+  var ALIAS = { ls: 'projects', dir: 'projects', more: 'projects', 'final-year': 'slam', fyp: 'slam', 'final-year-project': 'slam', 'safe-safar': 'safesafar', 'safe safar': 'safesafar', prescription: 'prescriptions', medical: 'prescriptions', 'crop-disease': 'crop', cls: 'clear', 'get-help': 'help', '?': 'help', man: 'help', cv: 'resume', 'résumé': 'resume',
     email: 'contact', mail: 'contact', github: 'contact', linkedin: 'contact', skill: 'skills', edu: 'education', lc: 'leetcode', 'study': 'notes',
     'gig': 'gigcare', 'gig-care': 'gigcare', 'cat resume.pdf': 'resume', 'whoami.exe': 'whoami', 'get-date': 'date', hi: 'about', hello: 'about' };
   var NAMES = Object.keys(C).concat(['clear']).filter(function (n) { return n !== 'copy-email'; });
@@ -365,7 +363,8 @@
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redrawIfResized, 150); });
 
   /* ---------- project windows ---------- */
-  var WINS = { sdn: $('#win-sdn'), ev: $('#win-ev'), gigcare: $('#win-gigcare') };
+  var WINS = {};
+  ALL.forEach(function (p) { WINS[p.id] = $('#win-' + p.id); });
   var lastFocus = null;
   function openWin(id) {
     var d = WINS[id]; if (!d || d.open) return;
