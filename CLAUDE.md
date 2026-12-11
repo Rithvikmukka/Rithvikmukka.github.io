@@ -6,7 +6,7 @@ Read this before changing anything visual. Load the `frontend-design` skill firs
 An interactive terminal on a Windows-style desktop.
 - **The terminal is the page.** A Windows Terminal-style window (tab strip, minimise/maximise/close, `PS C:\Users\rithvik>` prompt) sits on an original blue gradient wallpaper. On load it types `about` once, then hands over to the visitor.
 - **Commands** live in the `C` object in `assets/portfolio.js` (`help`, `about`, `projects`, `slam`, `skills`, `education`, `leetcode`, `resume`, `contact`, `notes`, `clear`, plus aliases in `ALIAS`). Every command is also reachable by clicking: the chip row under the screen, `[data-cmd]` buttons inside output, and the taskbar. Nobody has to type.
-- **Projects open as windows** (`<dialog class="win" id="win-<id>">`, deep-linkable as `#<id>`). The list is `FINAL` (the final-year SLAM project, shown first) and `PROJECTS` in `assets/portfolio.js`; each id needs a matching window in `index.html`. Ids: `slam`, `prescriptions`, `sdn`, `safesafar`, `gigcare`, `ev`, `crop`. Windows can be dragged by the title bar, maximised (button or double-click) and closed. Long content and the interactive figures live in these windows.
+- **Projects open as windows** (`<dialog class="win" id="win-<id>">`, deep-linkable as `#<id>`). The list is `FINAL` (the final-year SLAM project, shown first) and `PROJECTS` in `assets/portfolio.js`; each id needs a matching window in `index.html`. Ids: `slam`, `prescriptions`, `sdn`, `safesafar`, `gigcare`, `ev`, `crop`. Each project has a `repo` field: the listing and window title bars show the GitHub repository name (the final-year project shows `SLAMLab`), and the short id stays as the typed command and the `#id` link. Windows can be dragged by the title bar, maximised (button or double-click) and closed. Long content and the interactive figures live in these windows.
 - **Taskbar** (centred icons, tray with "Open to roles" and a clock) is the site navigation. Desktop icons on the left appear only on wide screens.
 - On phones (≤700px) the terminal and windows fill the screen above the taskbar; dragging and maximise are off.
 - Only the dark theme exists in this design.
@@ -28,6 +28,8 @@ An interactive terminal on a Windows-style desktop.
 - New colours written inline. Add a token instead.
 
 ## Facts
+Every link opens in a new tab (`target="_blank" rel="noopener"`), except in-page `#` links and `mailto:`.
+The final-year project is Team 98's "Edge-Based Multi-Robot System for Collaborative SLAM and Autonomous Task Coordination"; facts come from the SLAMLab README and `docs/project/README.md` (github.com/Kanishk-Rungta/SLAMLab), and its main link is https://kanishk-rungta.github.io/SLAMLab/. Describe it as in progress; don't claim collaborative mapping, task coordination or physical robot results as finished.
 All projects are presented as team collaborations: "Team project", "What we built". Don't claim individual contributions such as "my part", "I wrote" or commit counts.
 Project numbers and claims come from the study notes (`interview-hub`), which were checked against the code. Don't invent new figures. The résumé PDF is a web copy with the phone number removed; keep it that way.
 
