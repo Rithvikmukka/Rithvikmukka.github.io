@@ -1,0 +1,40 @@
+name: Update LeetCode stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch solved counts
+        run: |
+          set -e
+          curl -sf https://leetcode.com/graphql \
+            -H 'Content-Type: application/json' -H 'Referer: https://leetcode.com' -A 'Mozilla/5.0' \
+            --data '{"query":"query($u:String!){matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}}}}","variables":{"u":"rithvikmukka"}}' \
+            -o raw.json
+          python3 - <<'PY'
+          import json, datetime
+          rows = json.load(open('raw.json'))['data']['matchedUser']['submitStatsGlobal']['acSubmissionNum']
+          c = {r['difficulty']: r['count'] for r in rows}
+          out = {"username": "rithvikmukka", "solved": c['All'], "easy": c['Easy'], "medium": c['Medium'], "hard": c['Hard'],
+                 "updated": datetime.date.today().isoformat()}
+          old = json.load(open('data/leetcode.json'))
+          if {k: v for k, v in old.items() if k != 'updated'} != {k: v for k, v in out.items() if k != 'updated'}:
+              json.dump(out, open('data/leetcode.json', 'w'))
+          PY
+          rm raw.json
+      - name: Commit if changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update LeetCode stats"
+          git push
