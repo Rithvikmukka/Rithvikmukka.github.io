@@ -1,196 +1,370 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rithvik Mukka, networks and distributed systems</title>
-<meta name="description" content="Rithvik Mukka builds networks and distributed systems and tests what happens when parts of them fail. Projects in software-defined networking, replicated booking and parametric insurance.">
+<title>Rithvik Mukka</title>
+<meta name="description" content="Rithvik Mukka, Computer Science student graduating 2027. Projects in software-defined networking, distributed systems and parametric insurance.">
 <script>
-try { var t = localStorage.getItem('ihub.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+try { if (localStorage.getItem('ihub.theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
 document.documentElement.classList.add('js');
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a2028'/%3E%3Cpath d='M7 9 L25 23' stroke='%23f2b705' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2313161c'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' text-anchor='middle' fill='%238ab4ff'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/portfolio.css">
 </head>
-<body class="dark-top">
-<a class="skip" href="#work">Skip to projects</a>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M14 2.5a.5.5 0 0 0-.5-.5h-6a.5.5 0 0 0 0 1h4.793L2.146 13.146a.5.5 0 0 0 .708.708L13 3.707V8.5a.5.5 0 0 0 1 0z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 16 16"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/></symbol>
+  <symbol id="i-leetcode" viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
 
-<header class="bar wrap">
-  <a class="mark" href="#top" aria-label="Rithvik Mukka, back to top">RM</a>
-  <nav aria-label="Sections">
-    <a href="#work">Projects</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="https://rithvikmukka.github.io/interview-hub/">Study notes</a>
-    <button type="button" id="theme" class="themebtn">Dark mode</button>
-  </nav>
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="badge" aria-hidden="true">RM</span><span>Rithvik Mukka</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#top">Overview</a>
+      <a href="#work">Work</a>
+      <a href="#more">More</a>
+      <a href="#contact">Contact</a>
+      <a href="https://rithvikmukka.github.io/interview-hub/">Study notes</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="search" id="open-palette" aria-haspopup="dialog"><span class="s-desk">Search</span><span class="s-mob"><svg class="ic"><use href="#i-menu"/></svg>Menu</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="icon-btn" id="theme" aria-label="Switch to light mode"><svg class="ic ic-sun"><use href="#i-sun"/></svg><svg class="ic ic-moon"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero wrap" aria-labelledby="name">
-    <h1 id="name">Rithvik Mukka</h1>
-    <p class="lead">I build networks and distributed systems, and I test what happens when parts of them fail.</p>
-    <p class="hero-links"><a href="mailto:rithvikmukka@gmail.com">rithvikmukka@gmail.com</a> <a href="https://github.com/Rithvikmukka" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/rithvik-mukka" rel="noopener">LinkedIn</a> <a href="https://leetcode.com/u/rithvikmukka/" rel="noopener">LeetCode</a> <a href="assets/RithvikMukka_Resume.pdf">Résumé (PDF)</a></p>
+<main id="top" class="wrap">
 
+  <section class="bento" aria-label="Overview">
+    <article class="tile t-intro">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to roles in networking, systems and software</p>
+      <h1>Rithvik Mukka</h1>
+      <p class="lead">I build networks and distributed systems, and I test what happens when parts of them fail.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="assets/RithvikMukka_Resume.pdf"><svg class="ic"><use href="#i-download"/></svg>Download résumé</a>
+        <a class="btn" href="mailto:rithvikmukka@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
+      </div>
+    </article>
+
+    <article class="tile t-links">
+      <h2>Find me</h2>
+      <ul class="rows">
+        <li><a href="https://github.com/Rithvikmukka" rel="noopener"><svg class="ic"><use href="#i-github"/></svg><span>GitHub</span><span class="handle">Rithvikmukka</span><svg class="ic go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/rithvik-mukka" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg><span>LinkedIn</span><span class="handle">rithvik-mukka</span><svg class="ic go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://leetcode.com/u/rithvikmukka/" rel="noopener"><svg class="ic"><use href="#i-leetcode"/></svg><span>LeetCode</span><span class="handle">rithvikmukka</span><svg class="ic go"><use href="#i-arrow"/></svg></a></li>
+        <li><button type="button" class="copy" data-copy="rithvikmukka@gmail.com"><svg class="ic"><use href="#i-mail"/></svg><span>Email</span><span class="handle">rithvikmukka@gmail.com</span><span class="go copy-label">Copy</span></button></li>
+      </ul>
+    </article>
+
+    <article class="tile t-award">
+      <h2>Diamond Tier</h2>
+      <p>Guidewire DEVTrails 2026, in the top 15% of teams, with GigCare.</p>
+    </article>
+
+    <article class="tile t-edu">
+      <h2>Education</h2>
+      <p><strong>B.Tech, Computer Science and Engineering</strong></p>
+      <p>Amrita Vishwa Vidyapeetham, Coimbatore. 2023 to 2027.</p>
+    </article>
+
+    <article class="tile t-lc">
+      <h2><a href="https://leetcode.com/u/rithvikmukka/" rel="noopener">LeetCode</a></h2>
+      <p class="lc-num"><span id="lc-solved">38</span> solved in C++</p>
+      <div class="lc-bar" aria-hidden="true"><i class="e" id="lc-e" style="flex-grow:28"></i><i class="m" id="lc-m" style="flex-grow:10"></i><i class="h" id="lc-h" style="flex-grow:0"></i></div>
+      <p class="lc-key"><span><span class="k e"></span><span id="lc-easy">28</span> easy</span><span><span class="k m"></span><span id="lc-med">10</span> medium</span><span><span class="k h"></span><span id="lc-hard">0</span> hard</span></p>
+    </article>
+
+    <article class="tile t-pub">
+      <h2>Publication</h2>
+      <p><strong><a href="https://ieee-dataport.org/documents/mood-based-yoga-asana-recommendations" rel="noopener">Mood-Based Yoga Asana Recommendations</a></strong></p>
+      <p>Dataset on IEEE DataPort, 2025.</p>
+    </article>
+
+    <article class="tile t-stack">
+      <h2>What I work with</h2>
+      <ul class="chips">
+        <li>C++</li><li>Python</li><li>Go</li><li>SQL</li><li>Linux</li><li>Docker</li><li>Git</li>
+        <li>TCP/IP</li><li>Routing and switching</li><li>SDN</li><li>QoS</li><li>Mininet</li><li>Ryu</li><li>Open vSwitch</li><li>Wireshark</li>
+        <li>Consistent hashing</li><li>Quorum replication</li><li>Leader election</li>
+      </ul>
+    </article>
   </section>
 
-  <section class="try wrap" aria-label="Live demo">
-    <div class="demo" id="demo">
-      <p class="demo-q">Two drivers try to book the same charging slot at the same moment, through different servers. Who gets it?</p>
-      <div class="demo-ctl" role="group" aria-label="Choose what is broken, then watch the messages">
-        <button type="button" data-sc="up" aria-pressed="true">All servers up</button>
-        <button type="button" data-sc="copy" aria-pressed="false">A copy is down</button>
-        <button type="button" data-sc="owner" aria-pressed="false">The owner is down</button>
-        <button type="button" class="replay" id="replay">Play again</button>
-      </div>
-      <div class="chart" id="chart"></div>
-      <p class="demo-out" id="out" aria-live="polite"></p>
-      <noscript><p class="demo-out">With every server up, Car A reaches the slot's owner first and gets the slot; Car B is told it is taken. With one copy down, the booking still counts, because two of three copies are enough. With the owner down, nobody can book that slot until it returns. Turn on JavaScript to watch the messages.</p></noscript>
-      <p class="demo-note">Time runs downwards. Each slot lives on three servers. One of them owns it and puts requests in order, and two must save a change before it counts. These are the rules of my EV booking project's Go code, scaled down to one slot.</p>
+  <section id="work" class="section" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <p>Three systems I built. Open any of them for the full case study, with a model you can try.</p>
+    </div>
+
+    <div class="work-grid">
+      <article class="tile proj p-wide">
+        <div class="preview pv-bars" aria-hidden="true">
+          <div class="pv-row"><span>Normal mode</span><div class="pv-track"><i style="width:69.3%"></i></div><b>69.3%</b></div>
+          <div class="pv-row on"><span>Evacuation mode</span><div class="pv-track"><i style="width:100%"></i></div><b>100%</b></div>
+          <p class="pv-cap">Urgent messages delivered on time under heavy traffic</p>
+        </div>
+        <div class="proj-body">
+          <ul class="chips meta"><li>October 2026</li><li>Team of four</li><li>Most of the code</li></ul>
+          <h3>An emergency network that reprograms itself</h3>
+          <p>An operator picks a mode such as evacuation, and a central controller rewrites routes, bandwidth guarantees and access rules on 20 switches, checking each one and rolling back if a step fails.</p>
+          <ul class="chips tech"><li>Ryu</li><li>OpenFlow 1.3</li><li>Mininet</li><li>Python</li></ul>
+          <button type="button" class="btn btn-soft" data-open="sdn">Open case study</button>
+        </div>
+      </article>
+
+      <article class="tile proj">
+        <div class="preview pv-race" aria-hidden="true">
+          <div class="pv-car"><span>Car A</span><span class="pill ok">Booked</span></div>
+          <div class="pv-car"><span>Car B</span><span class="pill no">Already taken</span></div>
+          <p class="pv-cap">Two cars, one slot, two different servers, the same moment</p>
+        </div>
+        <div class="proj-body">
+          <ul class="chips meta"><li>Feb to Mar 2026</li><li>Course case study</li></ul>
+          <h3>Slot booking across a cluster of servers</h3>
+          <p>A Go service where every slot is stored on three servers and two must confirm each change. It never double-books, and keeps working when a server crashes.</p>
+          <ul class="chips tech"><li>Go</li><li>net/http</li><li>httptest</li></ul>
+          <button type="button" class="btn btn-soft" data-open="ev">Open case study</button>
+        </div>
+      </article>
+
+      <article class="tile proj">
+        <div class="preview pv-flow" aria-hidden="true">
+          <ol>
+            <li>Rain trigger</li><li>₹374</li><li>Rules pass</li><li>Trust 0.95</li><li class="paid">Paid</li>
+          </ol>
+          <p class="pv-cap">One automatic claim, from trigger to UPI payout</p>
+        </div>
+        <div class="proj-body">
+          <ul class="chips meta"><li>Mar to Jul 2026</li><li>Team of five</li><li>Diamond Tier</li></ul>
+          <h3>Insurance that pays riders when weather stops work</h3>
+          <p>Weekly cover for food-delivery riders, priced from the forecast. Claims are created automatically, checked for fraud in three layers, and paid by UPI.</p>
+          <ul class="chips tech"><li>React</li><li>Express</li><li>Flask</li><li>XGBoost</li><li>Supabase</li></ul>
+          <button type="button" class="btn btn-soft" data-open="gigcare">Open case study</button>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="work" class="work wrap" aria-labelledby="work-h">
-    <h2 id="work-h">Projects</h2>
-
-    <article class="proj" id="sdn">
-      <div class="proj-text">
-        <h3>An emergency network that reprograms itself</h3>
-        <p class="when">Team of four, October 2026. I wrote most of the code.</p>
-        <p>An emulated network for two flooded districts: 20 switches linking command centres, hospitals, field bases and shelters. An operator picks a mode such as evacuation. A central controller then rewrites routes, bandwidth guarantees and access rules on every switch, checks each one, and rolls everything back if a step fails.</p>
-        <p><strong>What I did.</strong> The Ryu controllers. The policy engine, which first checks that every bandwidth promise fits, then rolls changes out switch by switch, reading each one back and undoing them if one fails. Also the live test harnesses and the operations guide.</p>
-        <p>Tested on all 552 site-to-site pairs live and with 198 offline tests. The network recovers in about a second when an access switch fails.</p>
-        <p class="stack">Mininet, Open vSwitch, Ryu, OpenFlow 1.3, Linux HTB queues, Python</p>
-        <p class="go"><a href="https://rithvikmukka.github.io/interview-hub/#p/sdn">How it works, explained from zero</a><a href="https://github.com/VasudevKishor/sdn-disaster-network" rel="noopener">Code on GitHub</a></p>
-      </div>
-      <figure class="proj-fig sdnfig" data-mode="normal" id="sdnfig">
-        <div class="toggle" role="group" aria-label="Network mode">
-          <button type="button" data-mode="normal" aria-pressed="true">Normal mode</button>
-          <button type="button" data-mode="evac" aria-pressed="false">Evacuation mode</button>
-        </div>
-        <svg viewBox="-80 0 400 236" role="img" aria-labelledby="sdn-cap">
-          <g class="lk">
-            <path d="M70 40 L250 40 M70 40 Q160 2 250 40"/>
-            <path d="M70 40 L60 120 M70 40 L110 120 M130 40 L60 120 M130 40 L110 120 M190 40 L210 120 M190 40 L260 120 M250 40 L210 120 M250 40 L260 120"/>
-            <path d="M60 120 L30 200 M60 120 L70 200 M110 120 L70 200 M110 120 L110 200 M210 120 L210 200 M210 120 L250 200 M260 120 L250 200 M260 120 L290 200"/>
-          </g>
-          <path class="bulk" d="M70 200 L60 120 L70 40 L130 40 L190 40 L260 120 L250 200"/>
-          <path class="med-case" d="M30 200 L60 120 L70 40 L130 40 L190 40 L260 120 L290 200"/>
-          <path class="med" d="M30 200 L60 120 L70 40 L130 40 L190 40 L260 120 L290 200"/>
-          <g class="sw">
-            <circle cx="70" cy="40" r="8"/><circle cx="130" cy="40" r="8"/><circle cx="190" cy="40" r="8"/><circle cx="250" cy="40" r="8"/>
-            <rect x="52" y="112" width="16" height="16"/><rect x="102" y="112" width="16" height="16"/><rect x="202" y="112" width="16" height="16"/><rect x="252" y="112" width="16" height="16"/>
-            <rect x="24" y="194" width="12" height="12"/><rect x="64" y="194" width="12" height="12"/><rect x="104" y="194" width="12" height="12"/><rect x="204" y="194" width="12" height="12"/><rect x="244" y="194" width="12" height="12"/><rect x="284" y="194" width="12" height="12"/>
-          </g>
-          <g class="tx">
-            <text x="-78" y="44">backbone</text><text x="-78" y="124">aggregation</text><text x="-78" y="204">access</text>
-            <text x="30" y="226" text-anchor="middle">hospital</text><text x="306" y="226" text-anchor="end">field base</text>
-          </g>
-        </svg>
-        <figcaption id="sdn-cap">
-          <span class="readout"><span class="bar-track"><span class="bar-fill" id="sdn-bar"></span></span><span id="sdn-pct">69.3%</span> of urgent messages on time</span>
-          <span id="sdn-text">Bulk data traffic (grey) shares the path with medical traffic (the thin line). The slowest 5% of urgent messages take 215 ms.</span>
-        </figcaption>
-      </figure>
-    </article>
-
-    <article class="proj" id="ev">
-      <div class="proj-text">
-        <h3>Slot booking across a cluster of servers</h3>
-        <p class="when">Distributed Systems case study, February to March 2026. All 11 commits are mine.</p>
-        <p>The demo at the top of this page runs this project's rules. Instead of one server, a cluster of identical Go servers shares the bookings. Each slot is kept on three of them and two must confirm a change. It never gives one slot to two cars. It notices a dead server within about 5 seconds, catches the server up when it returns, and lets new servers join while it runs.</p>
-        <p><strong>What I did.</strong> All of it: the consistent-hash ring, owner-ordered quorum writes with read repair, heartbeat failure detection, bully leader election, crash recovery and live joining. I then ran the cluster across several laptops. It was built in nine phases, each with its own tests.</p>
-        <p>One honest gap: when the server that owns a slot is down, that slot can't be booked until it returns. The demo shows it. Promoting a copy to owner is the next fix.</p>
-        <p class="stack">Go, net/http, SHA-256 hash ring, httptest</p>
-        <p class="go"><a href="https://rithvikmukka.github.io/interview-hub/#p/ev">How it works, explained from zero</a><a href="https://github.com/Rithvikmukka/Ev-charge-allocation-system" rel="noopener">Code on GitHub</a></p>
-      </div>
-      <figure class="proj-fig">
-        <svg viewBox="0 0 320 250" role="img" aria-labelledby="ev-cap">
-          <circle class="ring" cx="160" cy="125" r="84"/>
-          <path class="arc-case" d="M219 65 A84 84 0 0 1 244 125"/>
-          <path class="arc" d="M219 65 A84 84 0 0 1 244 125"/>
-          <g class="sw"><circle cx="244" cy="125" r="12"/><circle cx="118" cy="198" r="12"/><circle cx="102" cy="65" r="12"/></g>
-          <rect class="key" x="212" y="58" width="14" height="14"/>
-          <g class="tx">
-            <text x="262" y="121">server 1</text><text x="262" y="137">owner</text>
-            <text x="134" y="226">server 2, copy</text><text x="18" y="46">server 3, copy</text>
-            <text x="230" y="48">slot A-1</text>
-          </g>
-        </svg>
-        <figcaption id="ev-cap">Servers and slots are hashed onto the same ring. A slot belongs to the next server clockwise, and the two after it keep copies, so adding a server moves only a few slots.</figcaption>
-      </figure>
-    </article>
-
-    <article class="proj" id="gigcare">
-      <div class="proj-text">
-        <h3>Insurance that pays delivery riders when the weather stops work</h3>
-        <p class="when">Team of five, March to July 2026. Diamond Tier at Guidewire DEVTrails 2026, the top 15% of teams.</p>
-        <p>Riders pay a weekly premium of ₹80 to ₹250, priced from the forecast for their area. When rain, heat or air pollution crosses a set limit, claims are created automatically, checked for fraud in three layers, and paid by UPI. Nobody fills in a form.</p>
-        <p><strong>What I did.</strong> Email OTP login, the Supabase data layer, the admin trigger panel and its API route, and the policy purchase flow. I also made figures and dates agree across the rider and admin dashboards, and did integration testing and debugging across the pricing and fraud services.</p>
-        <p class="stack">React, Node.js and Express, Python and Flask, XGBoost, Isolation Forest, Supabase, Docker</p>
-        <p class="go"><a href="https://rithvikmukka.github.io/interview-hub/#p/gigcare">How it works, explained from zero</a><a href="https://github.com/Harvey-08/GigCare" rel="noopener">Code on GitHub</a></p>
-      </div>
-      <figure class="proj-fig gcfig" id="gcfig" data-case="honest">
-        <div class="toggle" role="group" aria-label="Which claim to follow">
-          <button type="button" data-case="honest" aria-pressed="true">Honest claim</button>
-          <button type="button" data-case="fake" aria-pressed="false">Fake GPS claim</button>
-        </div>
-        <ol class="steps" id="gc-steps" aria-live="polite">
-          <li data-k="trig"><b>Trigger</b><span>Heavy rain crosses the limit in the rider's zone. A claim is created for them.</span></li>
-          <li data-k="amt"><b>Amount</b><span>₹640 a day ÷ 8 hours × 3 hours lost × 1.3 for heavy rain × 1.2 for the evening peak = ₹374.</span></li>
-          <li data-k="rules"><b>Fixed rules</b><span>Speed, location and device all look normal.</span></li>
-          <li data-k="ring"><b>Group check</b><span>Not linked to a ring of accounts sharing phones or Wi-Fi.</span></li>
-          <li data-k="model"><b>Model</b><span>XGBoost gives a trust score of 0.95. Above 0.85 is paid at once.</span></li>
-          <li data-k="pay"><b>Payout</b><span>₹374 sent by UPI.</span></li>
-        </ol>
-      </figure>
-    </article>
-
-    <div class="more">
-      <h3>Smaller projects</h3>
-      <dl>
-        <dt><a href="https://github.com/Rithvikmukka/Secure-medical-prescription-system" rel="noopener">Secure medical prescriptions</a></dt>
-        <dd>Doctors issue prescriptions as QR codes, pharmacists verify them and patients get a read-only view. Records are encrypted with AES-256 using PBKDF2-derived keys, and every create and verify goes into an audit log. React and TypeScript, entirely in the browser. November 2026.</dd>
-        <dt><a href="https://github.com/Rithvikmukka/slam-results-observatory" rel="noopener">SLAM observatory</a></dt>
-        <dd>A read-only dashboard comparing three robot mapping (SLAM) setups on the same recorded Webots run. It shows the evidence, and how strong it is, before stating any conclusion. November 2026.</dd>
-        <dt><a href="https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system" rel="noopener">Safe Safar</a></dt>
-        <dd>An air-traffic simulation where aircraft sense each other, predict conflicts a few seconds ahead and reroute with A* search over a waypoint graph. Team project, October 2026.</dd>
-        <dt><a href="https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support" rel="noopener">Crop disease diagnosis</a></dt>
-        <dd>An offline-first app that helps farmers identify crop disease and get advice on treating it. Team project, February 2026.</dd>
-      </dl>
+  <section id="more" class="section" aria-labelledby="more-h">
+    <div class="section-head">
+      <h2 id="more-h">More projects</h2>
+    </div>
+    <div class="more-grid">
+      <a class="tile mini" href="https://github.com/Rithvikmukka/Secure-medical-prescription-system" rel="noopener">
+        <h3>Secure medical prescriptions <svg class="ic go"><use href="#i-arrow"/></svg></h3>
+        <p>Prescriptions as QR codes that pharmacists verify. Records encrypted with AES-256, every action in an audit log.</p>
+        <ul class="chips"><li>React</li><li>TypeScript</li><li>Nov 2026</li></ul>
+      </a>
+      <a class="tile mini" href="https://github.com/Rithvikmukka/slam-results-observatory" rel="noopener">
+        <h3>SLAM observatory <svg class="ic go"><use href="#i-arrow"/></svg></h3>
+        <p>A dashboard comparing three robot mapping setups on the same recorded run, showing the evidence before any conclusion.</p>
+        <ul class="chips"><li>Dashboard</li><li>Webots</li><li>Nov 2026</li></ul>
+      </a>
+      <a class="tile mini" href="https://github.com/Rithvikmukka/Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system" rel="noopener">
+        <h3>Safe Safar <svg class="ic go"><use href="#i-arrow"/></svg></h3>
+        <p>Aircraft that sense each other, predict conflicts a few seconds ahead and reroute with A* search.</p>
+        <ul class="chips"><li>Multi-agent AI</li><li>A* search</li><li>Oct 2026</li></ul>
+      </a>
+      <a class="tile mini" href="https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support" rel="noopener">
+        <h3>Crop disease diagnosis <svg class="ic go"><use href="#i-arrow"/></svg></h3>
+        <p>An offline-first app that helps farmers identify crop disease and get advice on treating it.</p>
+        <ul class="chips"><li>Machine learning</li><li>Offline-first</li><li>Feb 2026</li></ul>
+      </a>
     </div>
   </section>
 
-  <section id="about" class="about wrap" aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="about-grid">
+  <section id="contact" class="section" aria-labelledby="contact-h">
+    <div class="tile contact">
       <div>
-        <p class="about-lead">I study Computer Science at Amrita Vishwa Vidyapeetham, Coimbatore, and graduate in 2027. Most of what I build is about staying correct under pressure: urgent traffic on a congested network, bookings across servers that crash, and money paid out automatically without letting fraud through.</p>
-        <p>I also published a dataset, <em>Mood-Based Yoga Asana Recommendations</em>, on IEEE DataPort in 2025.</p>
-        <p class="lc">I practise data structures and algorithms in C++ on <a href="https://leetcode.com/u/rithvikmukka/" rel="noopener">LeetCode</a>: <span id="lc-solved">38</span> problems solved so far, <span id="lc-split">28 easy and 10 medium</span>.</p>
+        <h2 id="contact-h">Get in touch</h2>
+        <p>I'm open to roles in network engineering, systems engineering and software development. Email is the quickest way to reach me.</p>
       </div>
-      <dl class="skills">
-        <dt>Languages</dt><dd>C++, Python, Go, SQL, HTML, CSS</dd>
-        <dt>Networking</dt><dd>TCP/IP, subnetting, routing and switching, DNS, DHCP, VLANs, SDN, QoS, socket programming</dd>
-        <dt>Network tools</dt><dd>Mininet, Ryu, OpenFlow, Open vSwitch, Cisco Packet Tracer, Wireshark</dd>
-        <dt>Distributed systems</dt><dd>Consistent hashing, quorum replication, leader election, failure detection, crash recovery</dd>
-        <dt>Everyday tools</dt><dd>Git, Docker, Linux</dd>
-      </dl>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:rithvikmukka@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>rithvikmukka@gmail.com</a>
+        <a class="btn" href="assets/RithvikMukka_Resume.pdf"><svg class="ic"><use href="#i-download"/></svg>Résumé</a>
+      </div>
     </div>
-  </section>
-
-  <section id="contact" class="contact wrap" aria-labelledby="contact-h">
-    <h2 id="contact-h">Contact</h2>
-    <p>I'm open to roles in network engineering, systems engineering and software development.</p>
-    <p class="contact-links"><a href="mailto:rithvikmukka@gmail.com">rithvikmukka@gmail.com</a> <a href="https://github.com/Rithvikmukka" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/rithvik-mukka" rel="noopener">LinkedIn</a> <a href="https://leetcode.com/u/rithvikmukka/" rel="noopener">LeetCode</a> <a href="assets/RithvikMukka_Resume.pdf">Résumé (PDF)</a></p>
-    <p class="notes-line">Each project above has a study page that explains it from zero, with a model you can try. <a href="https://rithvikmukka.github.io/interview-hub/">Open the study notes</a></p>
   </section>
 </main>
 
 <footer class="foot wrap">
-  <p>Hand-written HTML, CSS and JavaScript. Set in Overpass.</p>
+  <p>Each project also has a study page that explains it from zero: <a href="https://rithvikmukka.github.io/interview-hub/">open the study notes</a>.</p>
+  <p>© 2026 Rithvik Mukka</p>
 </footer>
+
+<!-- ===== Case studies (open as side sheets) ===== -->
+
+<dialog class="sheet" id="sheet-sdn" aria-labelledby="sdn-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="sdn-title">An emergency network that reprograms itself</h2>
+      <ul class="chips meta"><li>October 2026</li><li>Team of four</li><li>I wrote most of the code</li></ul>
+    </div>
+    <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p class="sheet-lead">An emulated network for two flooded districts: 20 switches linking command centres, hospitals, field bases and shelters. An operator picks a mode such as evacuation. A central controller then rewrites routes, bandwidth guarantees and access rules on every switch, checks each one, and rolls everything back if a step fails.</p>
+
+    <figure class="panel sdnfig" data-mode="normal" id="sdnfig">
+      <div class="seg" role="group" aria-label="Network mode">
+        <button type="button" data-mode="normal" aria-pressed="true">Normal mode</button>
+        <button type="button" data-mode="evac" aria-pressed="false">Evacuation mode</button>
+      </div>
+      <svg viewBox="-80 0 400 236" role="img" aria-labelledby="sdn-cap">
+        <g class="lk">
+          <path d="M70 40 L250 40 M70 40 Q160 2 250 40"/>
+          <path d="M70 40 L60 120 M70 40 L110 120 M130 40 L60 120 M130 40 L110 120 M190 40 L210 120 M190 40 L260 120 M250 40 L210 120 M250 40 L260 120"/>
+          <path d="M60 120 L30 200 M60 120 L70 200 M110 120 L70 200 M110 120 L110 200 M210 120 L210 200 M210 120 L250 200 M260 120 L250 200 M260 120 L290 200"/>
+        </g>
+        <path class="bulk" d="M70 200 L60 120 L70 40 L130 40 L190 40 L260 120 L250 200"/>
+        <path class="med" d="M30 200 L60 120 L70 40 L130 40 L190 40 L260 120 L290 200"/>
+        <g class="sw">
+          <circle cx="70" cy="40" r="8"/><circle cx="130" cy="40" r="8"/><circle cx="190" cy="40" r="8"/><circle cx="250" cy="40" r="8"/>
+          <rect x="52" y="112" width="16" height="16" rx="3"/><rect x="102" y="112" width="16" height="16" rx="3"/><rect x="202" y="112" width="16" height="16" rx="3"/><rect x="252" y="112" width="16" height="16" rx="3"/>
+          <rect x="24" y="194" width="12" height="12" rx="2"/><rect x="64" y="194" width="12" height="12" rx="2"/><rect x="104" y="194" width="12" height="12" rx="2"/><rect x="204" y="194" width="12" height="12" rx="2"/><rect x="244" y="194" width="12" height="12" rx="2"/><rect x="284" y="194" width="12" height="12" rx="2"/>
+        </g>
+        <g class="tx">
+          <text x="-78" y="44">backbone</text><text x="-78" y="124">aggregation</text><text x="-78" y="204">access</text>
+          <text x="30" y="226" text-anchor="middle">hospital</text><text x="306" y="226" text-anchor="end">field base</text>
+        </g>
+      </svg>
+      <figcaption id="sdn-cap">
+        <span class="readout"><span class="bar-track"><span class="bar-fill"></span></span><span id="sdn-pct">69.3%</span> of urgent messages on time</span>
+        <span id="sdn-text">Bulk data traffic (grey) shares the path with medical traffic (the thin line). The slowest 5% of urgent messages take 215 ms.</span>
+      </figcaption>
+    </figure>
+
+    <h3>What I did</h3>
+    <ul class="list">
+      <li>Wrote the Ryu controllers that run the whole network.</li>
+      <li>Built the policy engine. It first checks that every bandwidth promise fits, then rolls changes out switch by switch, reading each one back and undoing them all if one fails.</li>
+      <li>Wrote the live test harnesses and the operations guide.</li>
+    </ul>
+    <h3>Results</h3>
+    <ul class="list">
+      <li>Urgent messages on time under heavy traffic went from 69.3% to 100%, and the slowest 5% from 215 ms to 3.4 ms.</li>
+      <li>All 552 site-to-site pairs checked live, plus 198 offline tests.</li>
+      <li>Recovers in about a second when an access switch fails.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>Mininet</li><li>Open vSwitch</li><li>Ryu</li><li>OpenFlow 1.3</li><li>Linux HTB queues</li><li>Python</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://rithvikmukka.github.io/interview-hub/#p/sdn">Read the full explanation</a>
+      <a class="btn" href="https://github.com/VasudevKishor/sdn-disaster-network" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-ev" aria-labelledby="ev-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="ev-title">Slot booking across a cluster of servers</h2>
+      <ul class="chips meta"><li>February to March 2026</li><li>Distributed Systems case study</li><li>All 11 commits mine</li></ul>
+    </div>
+    <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p class="sheet-lead">Instead of one server, a cluster of identical Go servers shares the bookings. Each slot is kept on three of them, one owns it and puts requests in order, and two must confirm a change. It never gives one slot to two cars, notices a dead server within about 5 seconds, catches it up when it returns, and lets new servers join while it runs.</p>
+
+    <div class="panel demo" id="demo">
+      <div class="demo-head">
+        <p class="demo-q">Two drivers book the same slot at the same moment, through different servers. Choose what's broken.</p>
+        <div class="demo-ctl">
+          <div class="seg" role="group" aria-label="What is broken">
+            <button type="button" data-sc="up" aria-pressed="true">Nothing</button>
+            <button type="button" data-sc="copy" aria-pressed="false">A copy</button>
+            <button type="button" data-sc="owner" aria-pressed="false">The owner</button>
+          </div>
+          <button type="button" class="icon-btn" id="replay" aria-label="Play again"><svg class="ic"><use href="#i-replay"/></svg></button>
+        </div>
+      </div>
+      <div class="chart" id="chart"></div>
+      <p class="demo-out" id="out" aria-live="polite"></p>
+    </div>
+
+    <h3>What I did</h3>
+    <ul class="list">
+      <li>All of it: the consistent-hash ring, owner-ordered quorum writes with read repair, heartbeat failure detection, bully leader election, crash recovery and live joining.</li>
+      <li>Ran the cluster across several laptops. Built it in nine phases, each with its own tests.</li>
+    </ul>
+    <h3>Known gap</h3>
+    <ul class="list">
+      <li>When the server that owns a slot is down, that slot can't be booked until it returns. The demo above shows it. Promoting a copy to owner is the next fix.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>Go</li><li>net/http</li><li>SHA-256 hash ring</li><li>httptest</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://rithvikmukka.github.io/interview-hub/#p/ev">Read the full explanation</a>
+      <a class="btn" href="https://github.com/Rithvikmukka/Ev-charge-allocation-system" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-gigcare" aria-labelledby="gc-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="gc-title">Insurance that pays riders when weather stops work</h2>
+      <ul class="chips meta"><li>March to July 2026</li><li>Team of five</li><li>Diamond Tier, top 15%</li></ul>
+    </div>
+    <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body">
+    <p class="sheet-lead">Riders pay a weekly premium of ₹80 to ₹250, priced from the forecast for their area. When rain, heat or air pollution crosses a set limit, claims are created automatically, checked for fraud in three layers, and paid by UPI. Nobody fills in a form.</p>
+
+    <figure class="panel gcfig" id="gcfig">
+      <div class="seg" role="group" aria-label="Which claim to follow">
+        <button type="button" data-case="honest" aria-pressed="true">Honest claim</button>
+        <button type="button" data-case="fake" aria-pressed="false">Fake GPS claim</button>
+      </div>
+      <ol class="steps" aria-live="polite">
+        <li><b>Trigger</b><span>Heavy rain crosses the limit in the rider's zone. A claim is created for them.</span></li>
+        <li><b>Amount</b><span>₹640 a day ÷ 8 hours × 3 hours lost × 1.3 for heavy rain × 1.2 for the evening peak = ₹374.</span></li>
+        <li><b>Fixed rules</b><span>Speed, location and device all look normal.</span></li>
+        <li><b>Group check</b><span>Not linked to a ring of accounts sharing phones or Wi-Fi.</span></li>
+        <li><b>Model</b><span>XGBoost gives a trust score of 0.95. Above 0.85 is paid at once.</span></li>
+        <li><b>Payout</b><span>₹374 sent by UPI.</span></li>
+      </ol>
+    </figure>
+
+    <h3>What I did</h3>
+    <ul class="list">
+      <li>Email OTP login and the Supabase data layer.</li>
+      <li>The admin trigger panel and its API route, and the policy purchase flow.</li>
+      <li>Made figures and dates agree across the rider and admin dashboards.</li>
+      <li>Integration testing and debugging across the pricing and fraud services.</li>
+    </ul>
+    <h3>Stack</h3>
+    <ul class="chips"><li>React</li><li>Node.js and Express</li><li>Python and Flask</li><li>XGBoost</li><li>Isolation Forest</li><li>Supabase</li><li>Docker</li></ul>
+    <div class="sheet-links">
+      <a class="btn btn-primary" href="https://rithvikmukka.github.io/interview-hub/#p/gigcare">Read the full explanation</a>
+      <a class="btn" href="https://github.com/Harvey-08/GigCare" rel="noopener"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== Command menu ===== -->
+<dialog class="palette" id="palette" aria-label="Command menu">
+  <div class="pal-in">
+    <input id="pal-q" type="text" placeholder="Search or jump to…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list">
+    <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
+    <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/portfolio.js"></script>
 </body>
