@@ -26,6 +26,7 @@ A developer-tool interface (in the spirit of Linear, Raycast and Vercel), not a 
 - Hover lift or fade-in on every element. Motion is for the status dot, the sheet and menu opening, and the figures responding to clicks.
 
 ## Facts
+All projects are presented as team collaborations: "Team project", "What we built". Don't claim individual contributions such as "my part", "I wrote" or commit counts.
 Project numbers and claims come from the study notes (`interview-hub`), which were checked against the code. Don't invent new figures. The résumé PDF is a web copy with the phone number removed; keep it that way.
 
 ## Inspiration

@@ -117,7 +117,7 @@ document.documentElement.classList.add('js');
           <p class="pv-cap">Urgent messages delivered on time under heavy traffic</p>
         </div>
         <div class="proj-body">
-          <ul class="chips meta"><li>October 2026</li><li>Team of four</li><li>Most of the code</li></ul>
+          <ul class="chips meta"><li>October 2026</li><li>Team project</li></ul>
           <h3>An emergency network that reprograms itself</h3>
           <p>An operator picks a mode such as evacuation, and a central controller rewrites routes, bandwidth guarantees and access rules on 20 switches, checking each one and rolling back if a step fails.</p>
           <ul class="chips tech"><li>Ryu</li><li>OpenFlow 1.3</li><li>Mininet</li><li>Python</li></ul>
@@ -132,7 +132,7 @@ document.documentElement.classList.add('js');
           <p class="pv-cap">Two cars, one slot, two different servers, the same moment</p>
         </div>
         <div class="proj-body">
-          <ul class="chips meta"><li>Feb to Mar 2026</li><li>Course case study</li></ul>
+          <ul class="chips meta"><li>Feb to Mar 2026</li><li>Team project</li></ul>
           <h3>Slot booking across a cluster of servers</h3>
           <p>A Go service where every slot is stored on three servers and two must confirm each change. It never double-books, and keeps working when a server crashes.</p>
           <ul class="chips tech"><li>Go</li><li>net/http</li><li>httptest</li></ul>
@@ -148,7 +148,7 @@ document.documentElement.classList.add('js');
           <p class="pv-cap">One automatic claim, from trigger to UPI payout</p>
         </div>
         <div class="proj-body">
-          <ul class="chips meta"><li>Mar to Jul 2026</li><li>Team of five</li><li>Diamond Tier</li></ul>
+          <ul class="chips meta"><li>Mar to Jul 2026</li><li>Team project</li><li>Diamond Tier</li></ul>
           <h3>Insurance that pays riders when weather stops work</h3>
           <p>Weekly cover for food-delivery riders, priced from the forecast. Claims are created automatically, checked for fraud in three layers, and paid by UPI.</p>
           <ul class="chips tech"><li>React</li><li>Express</li><li>Flask</li><li>XGBoost</li><li>Supabase</li></ul>
@@ -211,7 +211,7 @@ document.documentElement.classList.add('js');
   <div class="sheet-head">
     <div>
       <h2 id="sdn-title">An emergency network that reprograms itself</h2>
-      <ul class="chips meta"><li>October 2026</li><li>Team of four</li><li>I wrote most of the code</li></ul>
+      <ul class="chips meta"><li>October 2026</li><li>Team project</li></ul>
     </div>
     <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
@@ -247,11 +247,11 @@ document.documentElement.classList.add('js');
       </figcaption>
     </figure>
 
-    <h3>What I did</h3>
+    <h3>What we built</h3>
     <ul class="list">
-      <li>Wrote the Ryu controllers that run the whole network.</li>
-      <li>Built the policy engine. It first checks that every bandwidth promise fits, then rolls changes out switch by switch, reading each one back and undoing them all if one fails.</li>
-      <li>Wrote the live test harnesses and the operations guide.</li>
+      <li>Ryu controllers that run the whole network from one place.</li>
+      <li>A policy engine that first checks every bandwidth promise fits, then rolls changes out switch by switch, reading each one back and undoing them all if one fails.</li>
+      <li>Live test harnesses and an operations guide.</li>
     </ul>
     <h3>Results</h3>
     <ul class="list">
@@ -272,7 +272,7 @@ document.documentElement.classList.add('js');
   <div class="sheet-head">
     <div>
       <h2 id="ev-title">Slot booking across a cluster of servers</h2>
-      <ul class="chips meta"><li>February to March 2026</li><li>Distributed Systems case study</li><li>All 11 commits mine</li></ul>
+      <ul class="chips meta"><li>February to March 2026</li><li>Distributed Systems case study</li><li>Team project</li></ul>
     </div>
     <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
@@ -295,10 +295,10 @@ document.documentElement.classList.add('js');
       <p class="demo-out" id="out" aria-live="polite"></p>
     </div>
 
-    <h3>What I did</h3>
+    <h3>What we built</h3>
     <ul class="list">
-      <li>All of it: the consistent-hash ring, owner-ordered quorum writes with read repair, heartbeat failure detection, bully leader election, crash recovery and live joining.</li>
-      <li>Ran the cluster across several laptops. Built it in nine phases, each with its own tests.</li>
+      <li>A consistent-hash ring, owner-ordered quorum writes with read repair, heartbeat failure detection, bully leader election, crash recovery and live joining.</li>
+      <li>We ran the cluster across several laptops and built it in nine phases, each with its own tests.</li>
     </ul>
     <h3>Known gap</h3>
     <ul class="list">
@@ -317,7 +317,7 @@ document.documentElement.classList.add('js');
   <div class="sheet-head">
     <div>
       <h2 id="gc-title">Insurance that pays riders when weather stops work</h2>
-      <ul class="chips meta"><li>March to July 2026</li><li>Team of five</li><li>Diamond Tier, top 15%</li></ul>
+      <ul class="chips meta"><li>March to July 2026</li><li>Team project</li><li>Diamond Tier, top 15%</li></ul>
     </div>
     <button type="button" class="icon-btn" data-close aria-label="Close case study"><svg class="ic"><use href="#i-close"/></svg></button>
   </div>
@@ -339,12 +339,12 @@ document.documentElement.classList.add('js');
       </ol>
     </figure>
 
-    <h3>What I did</h3>
+    <h3>What we built</h3>
     <ul class="list">
-      <li>Email OTP login and the Supabase data layer.</li>
-      <li>The admin trigger panel and its API route, and the policy purchase flow.</li>
-      <li>Made figures and dates agree across the rider and admin dashboards.</li>
-      <li>Integration testing and debugging across the pricing and fraud services.</li>
+      <li>Weekly premium pricing from an 11-feature weather forecast, using gradient boosting.</li>
+      <li>Claim triggers for heavy rain, extreme heat and poor air quality.</li>
+      <li>Fraud checks in three layers: fixed rules, a graph that finds rings of linked accounts, and XGBoost on 15 claim signals.</li>
+      <li>Rider and admin dashboards, email OTP login, a Supabase data layer and UPI payouts, tested end to end across all six services.</li>
     </ul>
     <h3>Stack</h3>
     <ul class="chips"><li>React</li><li>Node.js and Express</li><li>Python and Flask</li><li>XGBoost</li><li>Isolation Forest</li><li>Supabase</li><li>Docker</li></ul>
