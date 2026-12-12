@@ -91,7 +91,7 @@
       return '<div class="tbl">' +
         c('blue', 'Email') + '<span>' + ext('mailto:' + EMAIL, EMAIL) + '  ' + cmd('copy-email', 'copy') + '</span>' +
         c('blue', 'GitHub') + ext('https://github.com/Rithvikmukka', 'github.com/Rithvikmukka') +
-        c('blue', 'LinkedIn') + ext('https://www.linkedin.com/in/rithvik-mukka', 'linkedin.com/in/rithvik-mukka') +
+        c('blue', 'LinkedIn') + ext('https://www.linkedin.com/in/Rithvik-Mukka', 'linkedin.com/in/Rithvik-Mukka') +
         c('blue', 'LeetCode') + ext('https://leetcode.com/u/rithvikmukka/', 'leetcode.com/u/rithvikmukka') +
         '</div>\n' + c('muted', 'Email is the quickest way to reach me.');
     },
