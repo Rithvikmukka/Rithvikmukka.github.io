@@ -61,9 +61,8 @@
         hi('sdn', 'Urgent messages on time under heavy traffic: 69.3% → 100%') +
         hi('gigcare', 'Diamond Tier at Guidewire DEVTrails 2026, top 15% of teams') +
         hi('ev', 'Never gives one slot to two cars; spots a failed server in about 5 seconds') +
-        '</div>\n' +
-        '<a class="openbtn" href="' + RESUME + '" target="_blank" rel="noopener">Open résumé</a>  ' + ext('mailto:' + EMAIL, 'Email me') + '\n\n' +
-        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
+        '</div>' +
+        '<a class="openbtn" href="' + RESUME + '" target="_blank" rel="noopener">Open résumé</a>  ' + ext('mailto:' + EMAIL, 'Email me');
     },
     projects: function () {
       function row(p) { return '<span>' + p.when + '</span><span>' + cmd(p.id, p.name) + '\n<span class="c-bright">' + p.title + '</span>\n' + c('muted', 'github: ' + esc(p.repo)) + '</span>'; }
@@ -131,6 +130,14 @@
   var NAMES = Object.keys(C).concat(['clear']).filter(function (n) { return n !== 'copy-email'; });
 
   /* ---------- terminal ---------- */
+  // Shown whenever the terminal starts fresh, so a first-time visitor knows how to move around.
+  function guide() {
+    return '<div class="guide">' + c('bright', 'How to get around') + '\n<div class="tbl">' +
+      c('yellow', 'Click') + '<span>any underlined yellow word, such as ' + cmd('projects') + '. Projects open in their own windows.</span>' +
+      c('yellow', 'Use') + '<span>the buttons along the bottom, or the RM menu on the taskbar.</span>' +
+      c('yellow', 'Type') + '<span>a command and press Enter. ' + cmd('help') + ' lists them all.</span>' +
+      '</div></div>';
+  }
   var log = $('#log'), input = $('#in'), screen = $('#screen'), wt = $('#wt');
   var hist = [], hi = 0;
   var PS = '<span class="ps">PS C:\\Users\\rithvik&gt;</span> ';
@@ -188,7 +195,7 @@
   function restore() {
     if (!wt.hidden) { front(wt); return; }
     wt.hidden = false; termState = 'shown'; front(wt);
-    if (!log.children.length) run('about', true);
+    if (!log.children.length) { print(guide()); run('about', true); }
     if (!touch) input.focus({ preventScroll: true });
   }
   $('#wt-min').addEventListener('click', minimise);
@@ -591,7 +598,7 @@
   /* ---------- start: type "about" once, then hand over ---------- */
   function boot() {
     front(wt);
-    print(c('muted', 'Portfolio shell. Type ') + cmd('help') + c('muted', ' or click a command below.'));
+    print(guide());
     var word = 'about', i = 0;
     if (reduce) { run(word); return done(); }
     (function type() {
