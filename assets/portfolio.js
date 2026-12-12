@@ -65,11 +65,13 @@
     },
     skills: function () {
       var g = [
-        ['Languages', 'C++, Python, Go, SQL'],
-        ['Networking', 'TCP/IP, routing and switching, SDN, QoS, OpenFlow'],
-        ['Network tools', 'Mininet, Ryu, Open vSwitch, Wireshark'],
-        ['Distributed systems', 'Consistent hashing, quorum replication, leader election'],
-        ['Everyday tools', 'Linux, Docker, Git']
+        ['Languages', 'C++, Python, SQL'],
+        ['Networking', 'TCP/IP, subnetting, routing and switching, VLANs, DNS, DHCP, SDN, QoS, socket programming, troubleshooting'],
+        ['Network tools', 'Mininet, Ryu, OpenFlow, Open vSwitch, Cisco Packet Tracer, Wireshark'],
+        ['Distributed systems', 'Consistent hashing, quorum replication, leader election, fault tolerance'],
+        ['Core CS', 'Data structures and algorithms, object-oriented programming, operating systems, DBMS'],
+        ['Tools', 'Linux, Git, GitHub, Docker'],
+        ['Web', 'HTML, CSS']
       ];
       return '<div class="tbl">' + g.map(function (r) { return c('blue', r[0]) + '<span>' + r[1] + '</span>'; }).join('') + '</div>';
     },
