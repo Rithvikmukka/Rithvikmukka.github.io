@@ -174,15 +174,16 @@
 
   /* ---------- terminal window controls ---------- */
   var tbTerm = $('#tb-term'), deskIcon = $('#desk-term');
-  function minimise() { wt.hidden = true; tbTerm.classList.remove('on'); tbTerm.classList.add('open'); }
+  var termState = 'shown'; // shown | min | closed
+  function minimise() { wt.hidden = true; termState = 'min'; sync(); focusTop(); }
   function restore() {
-    if (!wt.hidden) return;
-    wt.hidden = false; tbTerm.classList.add('on'); tbTerm.classList.remove('open');
+    if (!wt.hidden) { front(wt); return; }
+    wt.hidden = false; termState = 'shown'; front(wt);
     if (!log.children.length) run('about', true);
     if (!touch) input.focus({ preventScroll: true });
   }
   $('#wt-min').addEventListener('click', minimise);
-  $('#wt-close').addEventListener('click', function () { minimise(); log.innerHTML = ''; tbTerm.classList.remove('open'); });
+  $('#wt-close').addEventListener('click', function () { minimise(); log.innerHTML = ''; termState = 'closed'; sync(); });
   $('#wt-max').addEventListener('click', function () {
     var m = wt.classList.toggle('max');
     this.setAttribute('aria-label', m ? 'Restore terminal' : 'Maximise terminal');
@@ -190,8 +191,13 @@
   $('.wt-bar').addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && window.innerWidth > 700) $('#wt-max').click(); });
   $('#new-tab').addEventListener('click', function () { log.innerHTML = ''; run('help'); });
   $('#tab-menu').addEventListener('click', function () { run('help'); });
-  tbTerm.addEventListener('click', function () { wt.hidden ? restore() : minimise(); });
+  tbTerm.addEventListener('click', function () {
+    if (wt.hidden) restore();
+    else if (activeId() === 'term') minimise();
+    else front(wt);
+  });
   deskIcon.addEventListener('click', restore);
+  wt.addEventListener('pointerdown', function () { if (activeId() !== 'term') front(wt); });
 
   /* ---------- clock ---------- */
   function tick() {
@@ -366,27 +372,67 @@
   function redrawIfResized() { if (chart.clientWidth && chart.clientWidth !== lastW) { lastW = chart.clientWidth; draw(false); } }
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redrawIfResized, 150); });
 
-  /* ---------- project windows ---------- */
-  var WINS = {};
-  ALL.forEach(function (p) { WINS[p.id] = $('#win-' + p.id); });
-  var lastFocus = null;
+  /* ---------- window manager: project windows, stacking order, taskbar buttons ---------- */
+  var WINS = {}, BY = {};
+  ALL.forEach(function (p) { WINS[p.id] = $('#win-' + p.id); BY[p.id] = p; });
+  var zTop = 20, tbWins = $('#tb-wins');
+  function phone() { return window.innerWidth <= 700; }
+  function openIds() { return Object.keys(WINS).filter(function (k) { return WINS[k].open; }); }
+  function shown(k) { return WINS[k].open && !WINS[k].classList.contains('min'); }
+  // The active window is the visible one on top: a project window id, 'term', or null.
+  function activeId() {
+    var best = null, bz = -1;
+    Object.keys(WINS).forEach(function (k) { var z = +WINS[k].style.zIndex || 0; if (shown(k) && z > bz) { bz = z; best = k; } });
+    if (!wt.hidden && (+wt.style.zIndex || 0) > bz) return 'term';
+    return best;
+  }
+  function front(el) { if (+el.style.zIndex !== zTop) el.style.zIndex = ++zTop; sync(); }
+  function sync() {
+    var act = activeId();
+    var want = act && act !== 'term' ? '#' + act : '';
+    if (location.hash !== want && !(want === '' && !location.hash)) history.replaceState(null, '', want || location.pathname + location.search);
+    Object.keys(WINS).forEach(function (k) { WINS[k].classList.toggle('inactive', k !== act); });
+    wt.classList.toggle('inactive', act !== 'term');
+    tbTerm.classList.toggle('on', act === 'term');
+    tbTerm.classList.toggle('open', termState === 'min' || (termState === 'shown' && act !== 'term'));
+    tbTerm.setAttribute('aria-pressed', String(act === 'term'));
+    tbWins.innerHTML = openIds().map(function (k) {
+      var on = k === act;
+      return '<button type="button" class="tb tbw' + (on ? ' on' : ' open') + '" data-win="' + k + '" data-tip="' + esc(BY[k].repo) + '" aria-pressed="' + on + '">' +
+        '<svg class="ic"><use href="#i-' + (k === 'slam' ? 'star' : 'folder') + '"/></svg><span class="tbw-l">' + esc(BY[k].repo) + '</span></button>';
+    }).join('');
+  }
+  // Move focus to whatever is now on top.
+  function focusTop() {
+    var act = activeId();
+    if (act === 'term') { if (!touch) input.focus({ preventScroll: true }); }
+    else if (act) $('.win-body', WINS[act]).focus({ preventScroll: true });
+  }
   function openWin(id) {
-    var d = WINS[id]; if (!d || d.open) return;
-    $$('dialog[open]').forEach(function (o) { o.close(); });
-    lastFocus = document.activeElement;
-    d.style.translate = ''; d.classList.remove('max');
-    d.showModal(); var wb = $('.win-body', d); wb.scrollTop = 0; wb.focus({ preventScroll: true });
-    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    var d = WINS[id]; if (!d) return;
+    closeStart();
+    if (phone()) openIds().forEach(function (k) { if (k !== id) WINS[k].close(); });
+    if (d.open) { d.classList.remove('min'); front(d); focusTop(); return; }
+    d.classList.remove('max', 'min');
+    var n = openIds().length % 5; // cascade new windows so they don't cover each other exactly
+    d.style.translate = phone() || !n ? '' : (n * 28) + 'px ' + (n * 28) + 'px';
+    d.show(); front(d);
+    var wb = $('.win-body', d); wb.scrollTop = 0; wb.focus({ preventScroll: true });
     if (id === 'ev') { lastW = chart.clientWidth; draw(!reduce); }
   }
+  tbWins.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-win]'); if (!b) return;
+    var k = b.getAttribute('data-win'), d = WINS[k];
+    if (activeId() === k) { d.classList.add('min'); sync(); focusTop(); }
+    else { d.classList.remove('min'); front(d); focusTop(); }
+  });
   Object.keys(WINS).forEach(function (id) {
     var d = WINS[id];
-    d.addEventListener('close', function () {
-      if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
-      if (lastFocus && lastFocus.focus && !touch) lastFocus.focus({ preventScroll: true });
-    });
-    d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    d.addEventListener('close', function () { d.classList.remove('min'); sync(); focusTop(); });
+    d.addEventListener('pointerdown', function () { if (activeId() !== id) front(d); });
+    d.addEventListener('focusin', function () { if (activeId() !== id) front(d); });
     $$('[data-close]', d).forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
+    $('[data-min]', d).addEventListener('click', function () { d.classList.add('min'); sync(); focusTop(); });
     var maxBtn = $('[data-max]', d);
     function toggleMax() {
       var m = d.classList.toggle('max');
@@ -396,9 +442,9 @@
     maxBtn.addEventListener('click', toggleMax);
     // Drag a window by its title bar, as on a desktop.
     var bar = $('.win-bar', d), sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
-    bar.addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && window.innerWidth > 700) toggleMax(); });
+    bar.addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && !phone()) toggleMax(); });
     bar.addEventListener('pointerdown', function (ev) {
-      if (ev.button !== 0 || ev.target.closest('button') || d.classList.contains('max') || window.innerWidth <= 700) return;
+      if (ev.button !== 0 || ev.target.closest('button') || d.classList.contains('max') || phone()) return;
       var t = (d.style.translate || '0px 0px').split(' ');
       ox = parseFloat(t[0]) || 0; oy = parseFloat(t[1]) || 0; sx = ev.clientX; sy = ev.clientY; dragging = true;
       bar.setPointerCapture(ev.pointerId);
@@ -415,6 +461,66 @@
   });
   function fromHash() { var h = location.hash.slice(1); if (WINS[h]) openWin(h); }
   window.addEventListener('hashchange', fromHash);
+
+  /* ---------- Start menu ---------- */
+  var start = $('#start'), startBtn = $('#start-btn'), stQ = $('#st-q'), stGrid = $('#st-grid'), stEmpty = $('#st-empty');
+  var PINS = ALL.map(function (p) { return { label: p.repo, icon: p.id === 'slam' ? 'star' : 'folder', open: p.id, keys: p.id + ' ' + p.title }; }).concat([
+    { label: 'Terminal', icon: 'terminal', term: true, keys: 'terminal shell commands' },
+    { label: 'Résumé', icon: 'pdf', href: RESUME, keys: 'resume cv pdf' },
+    { label: 'Contact', icon: 'person', cmd: 'contact', keys: 'contact email linkedin github' },
+    { label: 'Skills', icon: 'code', cmd: 'skills', keys: 'skills languages networking tools' },
+    { label: 'LeetCode', icon: 'leetcode', cmd: 'leetcode', keys: 'leetcode problems dsa' },
+    { label: 'GitHub', icon: 'github', href: 'https://github.com/Rithvikmukka', keys: 'github code' },
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/Rithvik-Mukka', keys: 'linkedin' },
+    { label: 'Study notes', icon: 'notes', href: 'https://rithvikmukka.github.io/interview-hub/', keys: 'study notes interview hub' }
+  ]);
+  stGrid.innerHTML = PINS.map(function (it, i) {
+    var inner = '<svg class="ic"><use href="#i-' + it.icon + '"/></svg><span>' + esc(it.label) + '</span>';
+    return it.href ? '<a class="st-app" data-i="' + i + '" href="' + it.href + '" target="_blank" rel="noopener" title="' + esc(it.label) + '">' + inner + '</a>'
+      : '<button type="button" class="st-app" data-i="' + i + '" title="' + esc(it.label) + '"' +
+        (it.open ? ' data-open="' + it.open + '"' : it.cmd ? ' data-cmd="' + it.cmd + '"' : ' data-term') + '>' + inner + '</button>';
+  }).join('');
+  function openStart() {
+    start.hidden = false; startBtn.setAttribute('aria-expanded', 'true'); startBtn.classList.add('on');
+    stQ.value = ''; filterStart();
+    if (!touch) stQ.focus({ preventScroll: true });
+  }
+  function closeStart() {
+    if (start.hidden) return;
+    start.hidden = true; startBtn.setAttribute('aria-expanded', 'false'); startBtn.classList.remove('on');
+  }
+  function filterStart() {
+    var q = stQ.value.trim().toLowerCase(), any = false;
+    $$('.st-app', stGrid).forEach(function (el) {
+      var it = PINS[+el.getAttribute('data-i')];
+      var hit = !q || (it.label + ' ' + it.keys).toLowerCase().indexOf(q) >= 0;
+      el.hidden = !hit; any = any || hit;
+    });
+    $('.st-feature', start).hidden = !!q && 'slamlab final-year project robots slam'.indexOf(q) < 0;
+    stEmpty.hidden = any;
+  }
+  startBtn.addEventListener('click', function () { start.hidden ? openStart() : closeStart(); });
+  stQ.addEventListener('input', filterStart);
+  stQ.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault();
+    var first = $$('.st-app', stGrid).filter(function (el) { return !el.hidden; })[0];
+    if (first && stQ.value.trim()) { first.click(); return; }
+    if (stQ.value.trim()) { var v = stQ.value; closeStart(); restore(); run(v); }
+  });
+  start.addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-term]'); if (t) { closeStart(); restore(); return; }
+    if (ev.target.closest('a, [data-cmd], [data-open]')) closeStart();
+  });
+  document.addEventListener('pointerdown', function (ev) {
+    if (!start.hidden && !start.contains(ev.target) && !startBtn.contains(ev.target)) closeStart();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (!start.hidden) { closeStart(); startBtn.focus(); return; }
+    var act = activeId();
+    if (act && act !== 'term') { ev.preventDefault(); WINS[act].close(); }
+  });
 
   /* ---------- SDN: normal vs evacuation ---------- */
   var sdn = $('#sdnfig');
@@ -470,6 +576,7 @@
 
   /* ---------- start: type "about" once, then hand over ---------- */
   function boot() {
+    front(wt);
     print(c('muted', 'Portfolio shell. Type ') + cmd('help') + c('muted', ' or click a command below.'));
     var word = 'about', i = 0;
     if (reduce) { run(word); return done(); }
