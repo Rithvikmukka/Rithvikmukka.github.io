@@ -214,9 +214,7 @@
     var d = new Date();
     $('#clk-t').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     $('#clk-d').textContent = d.toLocaleDateString();
-    // Desktop clock, shown when the terminal is minimised: time without AM/PM, as on a lock screen.
-    var parts = new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit' }).formatToParts(d);
-    $('#dh-t').textContent = parts.filter(function (p) { return p.type !== 'dayPeriod'; }).map(function (p) { return p.value; }).join('').trim();
+    // Date on the desktop centrepiece, shown when the terminal is minimised.
     $('#dh-d').textContent = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
   }
   tick(); setInterval(tick, 20000);
