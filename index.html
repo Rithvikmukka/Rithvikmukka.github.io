@@ -50,8 +50,10 @@
   <section class="wt" id="wt" aria-label="Terminal">
     <header class="wt-bar">
       <div class="wt-tabs">
-        <div class="wt-tab"><svg class="ic"><use href="#i-terminal"/></svg><span>rithvik@portfolio</span></div>
-        <button type="button" class="wt-btn" id="new-tab" aria-label="New tab: clear the terminal"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <div class="wt-tablist" id="wt-tablist" role="tablist" aria-label="Terminal tabs">
+          <div class="wt-tab on"><span class="tab-main"><svg class="ic"><use href="#i-terminal"/></svg><span>rithvik@portfolio</span></span></div>
+        </div>
+        <button type="button" class="wt-btn" id="new-tab" aria-label="New tab" data-tip="New tab"><svg class="ic"><use href="#i-plus"/></svg></button>
         <button type="button" class="wt-btn" id="tab-menu" aria-label="Show commands"><svg class="ic"><use href="#i-chev"/></svg></button>
       </div>
       <div class="caps">

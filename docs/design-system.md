@@ -38,6 +38,7 @@ Only the dark theme exists. The wallpaper is original: layered radial gradients 
 | Caption buttons | `.caps` > `.cap` (`.cap.x` for close) | Shared by the terminal and project windows. |
 | Taskbar | `.taskbar`, `.tb` (with `data-tip`), `.tb.on`, `.tray`, `.status`, `.clock` | `.tb.on` draws the accent marker under the active app. |
 | Desktop icons | `.desk-icons` > `.desk-icon`; `.desk-icons.right` for projects | Hidden below 1240px. Labels clamp to two lines; the full name is in the tooltip. |
+| Terminal tabs | `.wt-tablist` > `.wt-tab` (`.on` active) > `.tab-main` + `.tab-x` | Built by `drawTabs()`. On phones, with more than one tab, the label becomes the tab number (`.tab-s`). |
 | Desktop centrepiece | `.desk-hero` > `.dh-date`, `.dh-name`, `.dh-line`, `.dh-status`, `.dh-actions`, `.dh-cards` > `.dh-card` | Visible only when the terminal is hidden (`.wt[hidden] ~ .desk-hero`). Date updated by `tick()`. Cards stack below 900px. |
 | Start-up guide | `.guide` (a `.tbl` inside) | Printed by `guide()` whenever the terminal starts fresh. |
 | Start menu | `.start`, `.st-search`, `.st-feature`, `.st-grid` > `.st-app`, `.st-foot` | Opened by `.tb.startbtn`. |

@@ -199,13 +199,71 @@
     if (!touch) input.focus({ preventScroll: true });
   }
   $('#wt-min').addEventListener('click', minimise);
-  $('#wt-close').addEventListener('click', function () { minimise(); log.innerHTML = ''; termState = 'closed'; sync(); });
+  // Closing the window closes every tab, as in Windows Terminal; reopening starts one fresh tab.
+  function closeTerminal() { resetTabs(); minimise(); termState = 'closed'; sync(); }
+  $('#wt-close').addEventListener('click', closeTerminal);
   $('#wt-max').addEventListener('click', function () {
     var m = wt.classList.toggle('max');
     this.setAttribute('aria-label', m ? 'Restore terminal' : 'Maximise terminal');
   });
   $('.wt-bar').addEventListener('dblclick', function (ev) { if (!ev.target.closest('button') && window.innerWidth > 700) $('#wt-max').click(); });
-  $('#new-tab').addEventListener('click', function () { log.innerHTML = ''; run('help'); });
+  /* ---------- terminal tabs: each tab has its own screen and command history ---------- */
+  var tabList = $('#wt-tablist'), newTabBtn = $('#new-tab'), promptForm = $('#prompt'), MAX_TABS = 4;
+  var tabs = [{ el: log, hist: hist, hi: 0, top: 0 }], cur = 0;
+  function saveTab() { var t = tabs[cur]; if (t) { t.hist = hist; t.hi = hi; t.top = screen.scrollTop; } }
+  function applyTab(i) {
+    cur = i; var t = tabs[i];
+    tabs.forEach(function (x, k) { x.el.hidden = k !== i; });
+    log = t.el; hist = t.hist; hi = t.hi; screen.scrollTop = t.top;
+    drawTabs();
+  }
+  function showTab(i) { if (i === cur) return; saveTab(); applyTab(i); if (!touch) input.focus({ preventScroll: true }); }
+  function drawTabs() {
+    tabList.innerHTML = tabs.map(function (t, k) {
+      var on = k === cur, n = tabs.length > 1 ? ' ' + (k + 1) : '';
+      return '<div class="wt-tab' + (on ? ' on' : '') + '">' +
+        '<button type="button" class="tab-main" role="tab" aria-selected="' + on + '" data-tab="' + k + '" aria-label="Terminal tab' + n + '">' +
+        '<svg class="ic"><use href="#i-terminal"/></svg><span class="tab-l">rithvik@portfolio</span><span class="tab-s">' + (k + 1) + '</span></button>' +
+        '<button type="button" class="tab-x" data-tabx="' + k + '" aria-label="Close tab' + n + '"><svg class="ic"><use href="#i-close"/></svg></button></div>';
+    }).join('');
+    tabList.classList.toggle('many', tabs.length > 1);
+    var full = tabs.length >= MAX_TABS;
+    newTabBtn.disabled = full;
+    newTabBtn.setAttribute('aria-label', full ? 'New tab (' + MAX_TABS + ' tabs is the most)' : 'New tab');
+  }
+  function newTab() {
+    if (tabs.length >= MAX_TABS) return;
+    var el = document.createElement('div');
+    el.className = 'log'; el.setAttribute('role', 'log'); el.setAttribute('aria-live', 'polite');
+    screen.insertBefore(el, promptForm);
+    saveTab(); tabs.push({ el: el, hist: [], hi: 0, top: 0 }); applyTab(tabs.length - 1);
+    print(guide());
+    if (!touch) input.focus({ preventScroll: true });
+  }
+  function closeTab(k) {
+    if (tabs.length === 1) { closeTerminal(); return; }
+    saveTab();
+    tabs.splice(k, 1)[0].el.remove();
+    applyTab(k === cur ? Math.min(k, tabs.length - 1) : k < cur ? cur - 1 : cur);
+    if (!touch) input.focus({ preventScroll: true });
+  }
+  function resetTabs() {
+    saveTab();
+    tabs.slice(1).forEach(function (t) { t.el.remove(); });
+    tabs = [tabs[0]]; tabs[0].el.innerHTML = ''; tabs[0].hist = []; tabs[0].hi = 0; tabs[0].top = 0;
+    applyTab(0);
+  }
+  tabList.addEventListener('click', function (ev) {
+    var x = ev.target.closest('[data-tabx]'); if (x) { closeTab(+x.getAttribute('data-tabx')); return; }
+    var t = ev.target.closest('[data-tab]'); if (t) showTab(+t.getAttribute('data-tab'));
+  });
+  // Middle-click closes a tab, as in a browser or Windows Terminal.
+  tabList.addEventListener('auxclick', function (ev) {
+    var t = ev.target.closest('[data-tab], [data-tabx]'); if (!t || ev.button !== 1) return;
+    ev.preventDefault(); closeTab(+(t.getAttribute('data-tab') || t.getAttribute('data-tabx')));
+  });
+  newTabBtn.addEventListener('click', newTab);
+  drawTabs();
   $('#tab-menu').addEventListener('click', function () { run('help'); });
   tbTerm.addEventListener('click', function () {
     if (wt.hidden) restore();

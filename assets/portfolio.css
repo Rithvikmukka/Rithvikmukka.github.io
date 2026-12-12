@@ -66,7 +66,7 @@ svg { display: block; }
 
 /* ---------- terminal window ---------- */
 .wt {
-  width: min(64rem, 100%); height: min(42rem, 100%); display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(64rem, 100%); height: min(42rem, 100%); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
   border: 1px solid var(--edge); border-radius: var(--r-win); overflow: hidden; background: var(--term);
   -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2);
   box-shadow: 0 32px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .4);
@@ -401,3 +401,20 @@ h1.hello { font-size: clamp(2rem, 5vw, 3rem); }
 .guide { display: inline-block; max-width: 100%; padding: .35rem .9rem .45rem; border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 4px; background: rgba(255, 255, 255, .03); }
 .guide { font-size: .92em; }
 .guide .tbl { margin-top: .1rem; }
+
+/* ---------- terminal tabs ---------- */
+.wt-tablist { display: flex; align-items: flex-end; gap: .15rem; min-width: 0; }
+.wt-tabs .wt-tab { padding: 0 .3rem 0 .8rem; gap: .2rem; background: none; color: var(--muted); flex: 0 1 auto; }
+.wt-tabs .wt-tab:hover { background: rgba(255, 255, 255, .05); }
+.wt-tabs .wt-tab.on { background: var(--term); color: var(--text); }
+.tab-main { display: flex; align-items: center; gap: .55rem; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tab-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wt-tab:not(.on) .tab-main .ic { color: var(--muted); }
+.tab-x { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; margin-left: .35rem; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.tab-x .ic { width: .6rem; height: .6rem; }
+.tab-x:hover { background: rgba(255, 255, 255, .1); color: var(--text); }
+.wt-btn:disabled { opacity: .35; cursor: default; }
+.wt-btn:disabled:hover { background: none; color: var(--muted); }
+@media (max-width: 700px) { .wt-tabs .wt-tab { padding-left: .55rem; } .wt-tabs .wt-tab .tab-main .ic { display: none; } }
+.tab-s { display: none; }
+@media (max-width: 700px) { .wt-tablist.many .tab-l { display: none; } .wt-tablist.many .tab-s { display: inline; } .wt-tablist.many .wt-tab { padding: 0 .15rem 0 .6rem; } .wt-tablist.many .tab-x { margin-left: .2rem; } }
