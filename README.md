@@ -38,6 +38,7 @@ docs/                           documentation (below)
 | [Design system](docs/design-system.md) | Tokens, output classes, components, icons and motion. |
 | [Deployment and testing](docs/deployment-and-testing.md) | Hosting, local preview, the pre-publish checklist, the LeetCode workflow, privacy. |
 | [Projects on the site](docs/projects.md) | Each project's repository, sources of facts and links. |
+| [Portfolio review](docs/portfolio-review.md) | The latest assessment: verdict, what works, what is still weak, and what was fixed. |
 
 ## Preview locally
 

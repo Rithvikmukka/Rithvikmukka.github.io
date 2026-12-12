@@ -47,15 +47,15 @@ The script is one immediately-invoked function. Its sections, in order:
 5. **Aliases.** `ALIAS` maps other spellings to commands: PowerShell and Unix habits (`ls`, `dir`, `cls`, `Get-Help`), short forms (`cv`, `lc`, `fyp`), and every repository name in lower case. `NAMES` is the list Tab completion searches.
 6. **Terminal.** `run(text)` echoes the command after the prompt, records it in the history, normalises it (lower case; `open x`, `start x`, `cat x` and `type x` become `x`), resolves aliases, and prints the result or a PowerShell-style "not recognised" error. Keys: Enter runs, Up and Down walk the history, Tab completes, Ctrl+L clears.
 7. **Clicks.** One document-level listener handles every `[data-cmd]` (chips, taskbar, commands inside output) and `[data-open]`. Clicking empty terminal space focuses the prompt unless text is being selected.
-8. **Terminal window controls.** Minimise hides the terminal (the taskbar icon restores it); close also clears the log; maximise toggles `.max`; double-clicking the title bar maximises on wide screens; the new-tab button clears and shows `help`.
-9. **Clock.** Updates the taskbar time and date every 20 seconds.
+8. **Terminal window controls.** Minimise hides the terminal (the taskbar icon, the Terminal desktop icon or the desktop's Open terminal button restores it), which reveals the desktop centrepiece (`.desk-hero`); close also clears the log, and reopening prints the guide and `about` again; maximise toggles `.max`; double-clicking the title bar maximises on wide screens; the new-tab button clears and shows `help`.
+9. **Clock.** Updates the taskbar time and date, and the date on the desktop centrepiece, every 20 seconds.
 10. **Sequence chart** (slot-booking window). Draws an SVG message diagram for three cases (nothing broken, a copy down, the owner down), animated with CSS custom properties, and redraws when its width changes.
 11. **Window manager and project windows.** Windows open with `show()` (not modal), so several can be open at once; each new one is offset so they cascade. A stacking counter (`zTop`) decides which is in front; `activeId()` names the front window (a project id or `'term'`), and `sync()` updates the address bar, the dimmed title bars of inactive windows, and the taskbar buttons for open windows. Minimise hides a window but keeps its taskbar button; Escape closes the front window. On phones opening a window closes the others. The **Start menu** (`#start`) lists the projects and links from `PINS`; its search filters them, and Enter runs unmatched text as a terminal command.
    Each window can be dragged by its title bar (pointer events; it cannot be dragged above the top of the screen), maximised (button or double-click), minimised, or closed by its close button or Escape. Loading the page with `#id` opens that window.
 12. **SDN figure.** Switches the emergency-network diagram between normal and evacuation mode.
 13. **GigCare figure.** Follows an honest claim or a fake-GPS claim through the six steps.
 14. **LeetCode counts.** Fetches `data/leetcode.json` and replaces `LC`.
-15. **Start-up.** Prints a one-line greeting, types `about` into the prompt letter by letter, runs it, then opens a window if the address has a `#id`.
+15. **Start-up.** Prints the "How to get around" guide (`guide()`: click, use the buttons, type), types `about` into the prompt letter by letter, runs it, then opens a window if the address has a `#id`.
 
 ## Responsive behaviour
 

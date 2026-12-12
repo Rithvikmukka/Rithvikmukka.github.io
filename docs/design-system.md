@@ -38,7 +38,8 @@ Only the dark theme exists. The wallpaper is original: layered radial gradients 
 | Caption buttons | `.caps` > `.cap` (`.cap.x` for close) | Shared by the terminal and project windows. |
 | Taskbar | `.taskbar`, `.tb` (with `data-tip`), `.tb.on`, `.tray`, `.status`, `.clock` | `.tb.on` draws the accent marker under the active app. |
 | Desktop icons | `.desk-icons` > `.desk-icon`; `.desk-icons.right` for projects | Hidden below 1240px. Labels clamp to two lines; the full name is in the tooltip. |
-| Desktop centrepiece | `.desk-hero` > `.dh-date`, `.dh-name`, `.dh-line`, `.dh-actions` | Visible only when the terminal is hidden. Date updated by `tick()`. |
+| Desktop centrepiece | `.desk-hero` > `.dh-date`, `.dh-name`, `.dh-line`, `.dh-status`, `.dh-actions`, `.dh-cards` > `.dh-card` | Visible only when the terminal is hidden (`.wt[hidden] ~ .desk-hero`). Date updated by `tick()`. Cards stack below 900px. |
+| Start-up guide | `.guide` (a `.tbl` inside) | Printed by `guide()` whenever the terminal starts fresh. |
 | Start menu | `.start`, `.st-search`, `.st-feature`, `.st-grid` > `.st-app`, `.st-foot` | Opened by `.tb.startbtn`. |
 | Taskbar window buttons | `#tb-wins` > `.tbw` (`.on` active, `.open` in background) | Hidden on phones. |
 | Project window | `dialog.win` > `.win-bar` + `.win-body` | `.max` fills the screen above the taskbar. Content: `h2`, `.chips.meta`, `.sheet-lead`, `h3`, `.list`, `.chips`, `.sheet-links`. |
