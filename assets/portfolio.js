@@ -468,6 +468,8 @@
     bar.addEventListener('pointerup', function () { dragging = false; });
     bar.addEventListener('pointercancel', function () { dragging = false; });
   });
+  // Read the link's #id now: bringing the terminal to the front at start-up rewrites the address bar.
+  var startHash = location.hash.slice(1);
   function fromHash() { var h = location.hash.slice(1); if (WINS[h]) openWin(h); }
   window.addEventListener('hashchange', fromHash);
 
@@ -594,7 +596,7 @@
       input.value = ''; run(word); done();
     })();
     // On short screens the first answer is taller than the terminal: show it from the top, name first.
-    function done() { screen.scrollTop = 0; if (!touch) input.focus({ preventScroll: true }); fromHash(); }
+    function done() { screen.scrollTop = 0; if (!touch) input.focus({ preventScroll: true }); if (WINS[startHash]) openWin(startHash); }
   }
   boot();
 })();
