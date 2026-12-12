@@ -9,7 +9,7 @@ It is one static page of plain HTML, CSS and JavaScript, with no build step and 
 ## What's on the site
 
 - **Final-year project:** SLAMLab. Team 98's edge-based multi-robot system for collaborative SLAM: robots that map a building together.
-- **Team projects:** an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), GigCare (parametric insurance for delivery riders; Diamond Tier, Guidewire DEVTrails 2026), Safe Safar (decentralised aircraft collision avoidance), verifiable medical prescriptions, and an offline-first crop disease app.
+- **Team projects:** an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), GigCare (parametric insurance for delivery riders; Diamond Tier, Guidewire DEVTrails 2026), Safe Safar (decentralised aircraft collision avoidance), verifiable medical prescriptions, and a crop disease diagnosis app in four Indian languages. Each project window has a "My focus" line.
 - Education, skills, LeetCode counts (updated daily), the résumé, and contact links.
 - Links to the [study notes](https://rithvikmukka.github.io/interview-hub/), which explain each main project in depth.
 

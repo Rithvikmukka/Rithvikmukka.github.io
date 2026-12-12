@@ -17,7 +17,7 @@
   --line-2: rgba(255, 255, 255, .16);
   --text: #e8e8e8;
   --muted: #a8a8a8;
-  --faint: #767676;
+  --faint: #858585;
   --accent: #60cdff;
   --accent-ink: #00131f;
   --ok: #6ccb5f;
@@ -359,3 +359,16 @@ svg { display: block; }
   .st-foot { margin: 0 -1rem; padding: .7rem 1rem; }
   .st-user small { display: none; }
 }
+
+/* ---------- review fixes ---------- */
+/* "My focus" line in project windows */
+.focus { margin-top: .9rem; padding: .55rem .8rem; border-left: 3px solid var(--accent); background: var(--tile); border-radius: 0 4px 4px 0; color: var(--text); font-size: .92rem; line-height: 1.55; }
+.focus b { color: var(--accent); font-weight: 600; }
+/* highlights in "about": project name, then its result */
+.tbl.hl { margin: .25rem 0 0 2ch; row-gap: .2rem; }
+/* the name printed by "about" is the page heading; keep its look */
+h1.hello { font-size: clamp(2rem, 5vw, 3rem); }
+/* desktop icons: one column that fits a 768px-tall screen */
+.desk-icons { gap: .3rem; grid-auto-flow: row; grid-template-rows: none; grid-auto-rows: max-content; }
+@media (max-height: 730px) { .desk-icons { display: none; } }
+@media (max-width: 700px) { .tbl.hl { grid-template-columns: minmax(0, 1fr); margin-left: 0; row-gap: 0; } .tbl.hl > span { margin-bottom: .45rem; } }

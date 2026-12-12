@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rithvik Mukka</title>
 <meta name="description" content="Rithvik Mukka, Computer Science student graduating 2027. Final-year project on multi-robot collaborative SLAM (SLAMLab); team projects in software-defined networking, distributed systems, insurance, multi-agent AI and security.">
@@ -63,8 +64,8 @@
     <div class="wt-screen" id="screen">
       <div id="log" role="log" aria-live="polite">
         <noscript>
-          <div class="out"><b>Rithvik Mukka</b>. I build networks and distributed systems, and I test what happens when parts of them fail. Open to roles in networking, systems and software; graduating 2027.
-Final-year project: SLAMLab, robots that map a building together (kanishk-rungta.github.io/SLAMLab). Team projects: an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), and GigCare, insurance that pays delivery riders when weather stops work (Diamond Tier, Guidewire DEVTrails 2026), decentralised aircraft collision avoidance, verifiable prescriptions and an offline crop-disease app.
+          <div class="out"><b>Rithvik Mukka</b>. I build networks and distributed systems, and I test what happens when parts of them fail. Open to internships, and full-time roles from 2027, in networking, systems and software.
+Final-year project: SLAMLab, robots that map a building together (kanishk-rungta.github.io/SLAMLab). Team projects: an emergency network that reprograms itself (SDN), slot booking across a cluster of servers (Go), and GigCare, insurance that pays delivery riders when weather stops work (Diamond Tier, Guidewire DEVTrails 2026), decentralised aircraft collision avoidance, verifiable prescriptions and a crop-disease diagnosis app.
 Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This terminal needs JavaScript to take commands.</div>
         </noscript>
       </div>
@@ -80,7 +81,6 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
       <button type="button" data-cmd="slam">final-year</button>
       <button type="button" data-cmd="projects">projects</button>
       <button type="button" data-cmd="skills">skills</button>
-      <button type="button" data-cmd="leetcode">leetcode</button>
       <button type="button" data-cmd="resume">resume</button>
       <button type="button" data-cmd="contact">contact</button>
       <button type="button" data-cmd="help">help</button>
@@ -98,12 +98,12 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
 
 <div class="desk-icons right" aria-label="Projects">
     <button type="button" class="desk-icon" data-open="slam" title="SLAMLab"><svg class="ic"><use href="#i-star"/></svg><span>SLAMLab</span></button>
-    <button type="button" class="desk-icon" data-open="prescriptions" title="Secure-medical-prescription-system"><svg class="ic"><use href="#i-folder"/></svg><span>Secure-medical-prescription-system</span></button>
-    <button type="button" class="desk-icon" data-open="sdn" title="sdn-disaster-network"><svg class="ic"><use href="#i-folder"/></svg><span>sdn-disaster-network</span></button>
-    <button type="button" class="desk-icon" data-open="safesafar" title="Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system"><svg class="ic"><use href="#i-folder"/></svg><span>Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system</span></button>
+    <button type="button" class="desk-icon" data-open="sdn" title="sdn-disaster-network"><svg class="ic"><use href="#i-folder"/></svg><span>Emergency network</span></button>
+    <button type="button" class="desk-icon" data-open="safesafar" title="Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system"><svg class="ic"><use href="#i-folder"/></svg><span>Safe Safar</span></button>
     <button type="button" class="desk-icon" data-open="gigcare" title="GigCare"><svg class="ic"><use href="#i-folder"/></svg><span>GigCare</span></button>
-    <button type="button" class="desk-icon" data-open="ev" title="Ev-charge-allocation-system"><svg class="ic"><use href="#i-folder"/></svg><span>Ev-charge-allocation-system</span></button>
-    <button type="button" class="desk-icon" data-open="crop" title="AI-enabled-crop-disease-diagnosis-and-remediation-support"><svg class="ic"><use href="#i-folder"/></svg><span>AI-enabled-crop-disease-diagnosis-and-remediation-support</span></button>
+    <button type="button" class="desk-icon" data-open="ev" title="Ev-charge-allocation-system"><svg class="ic"><use href="#i-folder"/></svg><span>EV charging cluster</span></button>
+    <button type="button" class="desk-icon" data-open="crop" title="-AI-Enabled-Crop-Disease-Diagnosis-and-Remediation-Support-System-integration-testing"><svg class="ic"><use href="#i-folder"/></svg><span>Crop disease app</span></button>
+    <button type="button" class="desk-icon" data-open="prescriptions" title="Secure-medical-prescription-system"><svg class="ic"><use href="#i-folder"/></svg><span>Verified prescriptions</span></button>
   </div>
 
 <div class="start" id="start" role="dialog" aria-label="Start menu" hidden>
@@ -121,7 +121,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
     <p class="st-empty" id="st-empty" hidden>No match. Press Enter to run it as a terminal command.</p>
   </div>
   <div class="st-foot">
-    <div class="st-user"><span class="rm" aria-hidden="true">RM</span><span><b>Rithvik Mukka</b><small><span class="dot" aria-hidden="true"></span>Open to roles in networking, systems and software</small></span></div>
+    <div class="st-user"><span class="rm" aria-hidden="true">RM</span><span><b>Rithvik Mukka</b><small><span class="dot" aria-hidden="true"></span>Open to internships, and full-time roles from 2027</small></span></div>
     <a class="btn btn-primary" href="mailto:rithvikmukka@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
   </div>
 </div>
@@ -139,7 +139,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
     <div class="tb-wins" id="tb-wins" role="group" aria-label="Open windows"></div>
   </div>
   <div class="tray">
-    <span class="status"><span class="dot" aria-hidden="true"></span>Open to roles</span>
+    <span class="status" title="Open to internships, and full-time roles from 2027"><span class="dot" aria-hidden="true"></span>Open to internships and full-time roles</span>
     <span class="clock" aria-hidden="true"><span id="clk-t"></span><span id="clk-d"></span></span>
   </div>
 </nav>
@@ -152,6 +152,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   <div class="win-body" tabindex="-1">
     <h2 id="sdn-title">An emergency network that reprograms itself</h2>
     <ul class="chips meta"><li>October 2026</li><li>Team project</li></ul>
+    <p class="focus"><b>My focus:</b> the Ryu controllers, the policy engine and the live test harnesses; configuring and debugging OpenFlow rules and QoS queues.</p>
 
     <p class="sheet-lead">An emulated network for two flooded districts: 20 switches linking command centres, hospitals, field bases and shelters. An operator picks a mode such as evacuation. A central controller then rewrites routes, bandwidth guarantees and access rules on every switch, checks each one, and rolls everything back if a step fails.</p>
 
@@ -213,6 +214,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   <div class="win-body" tabindex="-1">
     <h2 id="ev-title">Slot booking across a cluster of servers</h2>
     <ul class="chips meta"><li>February to March 2026</li><li>Distributed Systems case study</li><li>Team project</li></ul>
+    <p class="focus"><b>My focus:</b> the hash ring, quorum writes, leader election and crash recovery, and testing the cluster across several laptops.</p>
 
     <p class="sheet-lead">Instead of one server, a cluster of identical Go servers shares the bookings. Each slot is kept on three of them, one owns it and puts requests in order, and two must confirm a change. It never gives one slot to two cars, notices a dead server within about 5 seconds, catches it up when it returns, and lets new servers join while it runs.</p>
 
@@ -258,6 +260,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   <div class="win-body" tabindex="-1">
     <h2 id="gc-title">Insurance that pays riders when weather stops work</h2>
     <ul class="chips meta"><li>March to July 2026</li><li>Team project</li><li>Diamond Tier, top 15%</li></ul>
+    <p class="focus"><b>My focus:</b> email OTP login, the Supabase data layer, the admin trigger panel and policy purchase, and integrating and testing all six services.</p>
 
     <p class="sheet-lead">Riders pay a weekly premium of ₹80 to ₹250, priced from the forecast for their area. When rain, heat or air pollution crosses a set limit, claims are created automatically, checked for fraud in three layers, and paid by UPI. Nobody fills in a form.</p>
 
@@ -300,6 +303,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   <div class="win-body" tabindex="-1">
     <h2 id="slam-title">Robots that map a building together</h2>
     <ul class="chips meta"><li>Final-year project</li><li>2026 to 2027</li><li>In progress</li><li>Team 98, five students</li></ul>
+    <p class="focus"><b>My focus:</b> the SLAMLab website: the visual lessons, the playground explanations and the project overview.</p>
     <p class="sheet-lead">Our final-year research project is an <b>edge-based multi-robot system for collaborative SLAM and autonomous task coordination</b>. Put simply: a team of indoor robots that explore a building, work out where each of them is, and build one shared map, while deciding among themselves who explores which area.</p>
     <p class="sheet-lead">SLAM stands for simultaneous localisation and mapping: estimating where a robot is while building a map of a place it has never seen. It is hard because small errors in each robot's motion estimate pile up over time, and two robots describe the same room in their own coordinates, so their maps don't line up until they are aligned. A team also has to split the work so robots don't explore the same corridor twice, and do all this within the limited computing power and network each robot has. "Edge-based" means each robot processes what it sees on board, or nearby, and shares only what is useful.</p>
     <div class="sheet-links top-links">
@@ -350,6 +354,7 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   <div class="win-body" tabindex="-1">
     <h2 id="safesafar-title">Aircraft that avoid each other with no central controller</h2>
     <ul class="chips meta"><li>October 2026</li><li>Team project</li><li>Foundations of AI case study</li></ul>
+    <p class="focus"><b>My focus:</b> the browser simulation: the radar view, conflict triggers, flight statistics and holding patterns.</p>
     <p class="sheet-lead">A simulated airspace where every aircraft is an independent agent. Each one senses nearby traffic, predicts conflicts a few seconds before they happen, and agrees a safe reroute with the aircraft around it, without a central controller telling it what to do.</p>
     <h3>What we built</h3>
     <ul class="list">
@@ -374,7 +379,8 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
   </div>
   <div class="win-body" tabindex="-1">
     <h2 id="prescriptions-title">Prescriptions that a pharmacist can verify</h2>
-    <ul class="chips meta"><li>November 2026</li><li>Team project</li><li>Cyber security course project</li></ul>
+    <ul class="chips meta"><li>February 2026</li><li>Team project</li><li>Cyber security course project</li></ul>
+    <p class="focus"><b>My focus:</b> the sign-in with one-time codes, the encryption and the QR verification flow.</p>
     <p class="sheet-lead">A doctor writes a prescription and the app turns it into a QR code. The pharmacist submits the code to decrypt the prescription and check it has not been altered, and the patient gets a read-only view. Every creation and check is written to an audit log.</p>
     <h3>What we built</h3>
     <ul class="list">
@@ -397,28 +403,30 @@ Email rithvikmukka@gmail.com. Résumé: assets/RithvikMukka_Resume.pdf. This ter
 
 <dialog class="win" id="win-crop" aria-labelledby="crop-title">
   <div class="win-bar">
-    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">AI-enabled-crop-disease-diagnosis-and-remediation-support</span>
+    <svg class="ic win-ic"><use href="#i-window"/></svg><span class="win-title">-AI-Enabled-Crop-Disease-Diagnosis-and-Remediation-Support-System-integration-testing</span>
     <div class="caps"><button type="button" class="cap" data-min aria-label="Minimise"><svg class="ic"><use href="#i-min"/></svg></button><button type="button" class="cap" data-max aria-label="Maximise"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="cap x" data-close aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
   </div>
   <div class="win-body" tabindex="-1">
-    <h2 id="crop-title">Crop disease help that works without internet</h2>
-    <ul class="chips meta"><li>February 2026</li><li>Team project</li><li>In progress</li></ul>
-    <p class="sheet-lead">An installable web app for farmers. They photograph or film a diseased crop and submit it for diagnosis. With no signal, the submission is saved on the phone and uploaded automatically when the connection comes back.</p>
+    <h2 id="crop-title">Crop disease diagnosis in the farmer's own language</h2>
+    <ul class="chips meta"><li>February to March 2026</li><li>Team project</li><li>Integration testing</li></ul>
+    <p class="focus"><b>My focus:</b> the Docker setup and GitHub Actions pipelines, deployment, the language-selection screen with voice feedback, and integration fixes.</p>
+    <p class="sheet-lead">A farmer photographs a diseased leaf in the app. A PyTorch model identifies the disease among 29 classes, covering crops such as tomato, potato, corn, apple, rice and wheat, and the app shows how to treat it. The app works in English, Hindi, Tamil and Telugu, and can read its guidance aloud.</p>
     <h3>What we built</h3>
     <ul class="list">
-      <li>Capture a photo, a video of up to 10 seconds, or pick from the gallery, then preview before sending.</li>
-      <li>An offline queue in IndexedDB that syncs on reconnect, avoids duplicate uploads and retries up to three times.</li>
-      <li>Spoken guidance in English and Hindi on every screen.</li>
-      <li>Large, high-contrast buttons that are easy to use outdoors in sunlight.</li>
+      <li>A Flutter app for phones and the web: camera and gallery capture, a preview before sending, the diagnosis with its confidence, treatment steps, and a history of past checks.</li>
+      <li>Spoken guidance and voice input, with a language choice on first launch.</li>
+      <li>A FastAPI backend that stores each upload, runs the model and returns the disease with remediation advice.</li>
+      <li>The model: MobileNetV2, fine-tuned from ImageNet weights on leaf images; low-confidence results come back as "Unknown" rather than a guess.</li>
+      <li>Docker Compose runs the whole system with one command, and four GitHub Actions pipelines test the backend, check the app, retrain the model and build the web app.</li>
     </ul>
     <h3>Where it stands</h3>
     <ul class="list">
-      <li>The first sprint, the farmer app, is built. The diagnosis model and the server it uploads to are next; the upload is mocked for now.</li>
+      <li>The parts are joined and under integration testing. Submissions made offline are kept on the phone, but sending them to the server later is still simulated, and the hosted deployment is set up but not live yet.</li>
     </ul>
     <h3>Stack</h3>
-    <ul class="chips"><li>React 18</li><li>Progressive web app</li><li>Service worker</li><li>IndexedDB</li><li>Web Speech API</li></ul>
+    <ul class="chips"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>PyTorch</li><li>MobileNetV2</li><li>Docker</li><li>GitHub Actions</li></ul>
     <div class="sheet-links">
-      <a class="btn btn-primary" href="https://github.com/Rithvikmukka/AI-enabled-crop-disease-diagnosis-and-remediation-support" rel="noopener" target="_blank"><svg class="ic"><use href="#i-github"/></svg>Code</a>
+      <a class="btn btn-primary" href="https://github.com/Vishal-Karthikeyan-S/-AI-Enabled-Crop-Disease-Diagnosis-and-Remediation-Support-System-integration-testing/tree/integ" rel="noopener" target="_blank"><svg class="ic"><use href="#i-github"/></svg>Code</a>
     </div>
   </div>
 </dialog>

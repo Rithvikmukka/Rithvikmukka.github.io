@@ -10,6 +10,7 @@
 
   var EMAIL = 'rithvikmukka@gmail.com';
   var RESUME = 'assets/RithvikMukka_Resume.pdf';
+  var DATAPORT = 'https://ieee-dataport.org/documents/mood-based-yoga-asana-recommendations';
   var LC = { solved: 38, easy: 28, medium: 10, hard: 0 };
 
   /* ---------- small builders for terminal output ---------- */
@@ -18,16 +19,17 @@
   function opener(id, label) { return '<button type="button" class="openbtn" data-open="' + id + '">' + label + '</button>'; }
   function ext(url, label) { return '<a href="' + url + '"' + (url.indexOf('mailto:') === 0 ? '' : ' rel="noopener" target="_blank"') + '>' + label + '</a>'; }
 
-  var FINAL = { id: 'slam', repo: 'SLAMLab', when: '2026–27', title: 'Robots that map a building together: collaborative multi-robot SLAM' };
+  var FINAL = { id: 'slam', name: 'SLAMLab', repo: 'SLAMLab', when: '2026–27', title: 'Robots that map a building together: collaborative multi-robot SLAM' };
   var PROJECTS = [
-    { id: 'prescriptions', repo: 'Secure-medical-prescription-system', when: 'Nov 2026', title: 'Prescriptions that a pharmacist can verify' },
-    { id: 'sdn', repo: 'sdn-disaster-network', when: 'Oct 2026', title: 'An emergency network that reprograms itself' },
-    { id: 'safesafar', repo: 'Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system', when: 'Oct 2026', title: 'Aircraft that avoid each other with no central controller' },
-    { id: 'gigcare', repo: 'GigCare', when: 'Mar 2026', title: 'Insurance that pays riders when weather stops work' },
-    { id: 'ev', repo: 'Ev-charge-allocation-system', when: 'Feb 2026', title: 'Slot booking across a cluster of servers' },
-    { id: 'crop', repo: 'AI-enabled-crop-disease-diagnosis-and-remediation-support', when: 'Feb 2026', title: 'Crop disease help that works without internet' }
+    { id: 'sdn', name: 'Emergency network', repo: 'sdn-disaster-network', when: 'Oct 2026', title: 'An emergency network that reprograms itself' },
+    { id: 'safesafar', name: 'Safe Safar', repo: 'Safe-Safar---Multi-agent-air-traffic-collision-and-avoidance-system', when: 'Oct 2026', title: 'Aircraft that avoid each other with no central controller' },
+    { id: 'gigcare', name: 'GigCare', repo: 'GigCare', when: 'Mar 2026', title: 'Insurance that pays riders when weather stops work' },
+    { id: 'ev', name: 'EV charging cluster', repo: 'Ev-charge-allocation-system', when: 'Feb 2026', title: 'Slot booking across a cluster of servers' },
+    { id: 'crop', name: 'Crop disease app', repo: '-AI-Enabled-Crop-Disease-Diagnosis-and-Remediation-Support-System-integration-testing', when: 'Feb 2026', title: 'Crop disease diagnosis in the farmer\'s own language' },
+    { id: 'prescriptions', name: 'Verified prescriptions', repo: 'Secure-medical-prescription-system', when: 'Feb 2026', title: 'Prescriptions that a pharmacist can verify' }
   ];
   var ALL = [FINAL].concat(PROJECTS);
+  var BYID = {}; ALL.forEach(function (p) { BYID[p.id] = p; });
 
   var C = {
     help: function () {
@@ -47,17 +49,24 @@
         '\n' + c('muted', 'Tab completes a command. Up and down arrows recall earlier ones.');
     },
     about: function () {
-      return '<div class="hello">Rithvik Mukka</div>' +
+      // The page's only <h1> is the first printed name; later runs of about print a plain heading.
+      var tag = document.querySelector('h1') ? 'div' : 'h1';
+      function hi(id, text) { return cmd(id, BYID[id].name) + '<span>' + text + '</span>'; }
+      return '<' + tag + ' class="hello">Rithvik Mukka</' + tag + '>' +
         'I build networks and distributed systems, and I test what happens when parts of them fail.\n\n' +
-        c('green', '●') + ' Open to roles in networking, systems and software\n' +
+        c('green', '●') + ' Open to internships, and full-time roles from 2027\n' +
         '  B.Tech Computer Science, Amrita Vishwa Vidyapeetham, 2023 to 2027\n' +
-        '  Final-year project: SLAMLab, robots that map a building together\n' +
-        '  Diamond Tier at Guidewire DEVTrails 2026, top 15% of teams\n\n' +
+        '  Final-year project: ' + cmd('slam', 'SLAMLab') + ', robots that map a building together\n\n' +
+        c('blue', 'Highlights from team projects') + '\n<div class="tbl hl">' +
+        hi('sdn', 'Urgent messages on time under heavy traffic: 69.3% → 100%') +
+        hi('gigcare', 'Diamond Tier at Guidewire DEVTrails 2026, top 15% of teams') +
+        hi('ev', 'Never gives one slot to two cars; spots a failed server in about 5 seconds') +
+        '</div>\n' +
         '<a class="openbtn" href="' + RESUME + '" target="_blank" rel="noopener">Open résumé</a>  ' + ext('mailto:' + EMAIL, 'Email me') + '\n\n' +
-        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('slam', 'final-year project') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
+        c('muted', 'Next: ') + cmd('projects') + c('muted', ', ') + cmd('skills') + c('muted', ' or ') + cmd('contact');
     },
     projects: function () {
-      function row(p) { return '<span>' + p.when + '</span><span>' + cmd(p.id, p.repo) + '\n<span class="c-bright">' + p.title + '</span></span>'; }
+      function row(p) { return '<span>' + p.when + '</span><span>' + cmd(p.id, p.name) + '\n<span class="c-bright">' + p.title + '</span>\n' + c('muted', 'github: ' + esc(p.repo)) + '</span>'; }
       return '\n    Directory: C:\\Users\\rithvik\\projects\n\n' +
         c('blue', 'Final-year project, in progress') + '\n<div class="tbl dir">' + row(FINAL) + '</div>\n' +
         c('blue', 'Team projects') + '\n<div class="tbl dir">' + PROJECTS.map(row).join('') + '</div>\n' +
@@ -78,7 +87,7 @@
     education: function () {
       return c('blue', 'B.Tech, Computer Science and Engineering') + '\n  Amrita Vishwa Vidyapeetham, Coimbatore. 2023 to 2027.\n\n' +
         c('blue', 'Diamond Tier, Guidewire DEVTrails 2026') + '\n  Top 15% of teams, with GigCare. ' + cmd('gigcare', 'Open GigCare') + '\n\n' +
-        c('blue', 'Publication') + '\n  Mood-Based Yoga Asana Recommendations Dataset, IEEE DataPort, 2025.';
+        c('blue', 'Publication') + '\n  Mood-Based Yoga Asana Recommendations, a dataset on IEEE DataPort, 2025.\n  ' + ext(DATAPORT, 'View on IEEE DataPort');
     },
     leetcode: function () {
       var max = Math.max(LC.easy, LC.medium, LC.hard, 1);
@@ -373,7 +382,7 @@
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redrawIfResized, 150); });
 
   /* ---------- window manager: project windows, stacking order, taskbar buttons ---------- */
-  var WINS = {}, BY = {};
+  var WINS = Object.create(null), BY = Object.create(null);
   ALL.forEach(function (p) { WINS[p.id] = $('#win-' + p.id); BY[p.id] = p; });
   var zTop = 20, tbWins = $('#tb-wins');
   function phone() { return window.innerWidth <= 700; }
@@ -399,7 +408,7 @@
     tbWins.innerHTML = openIds().map(function (k) {
       var on = k === act;
       return '<button type="button" class="tb tbw' + (on ? ' on' : ' open') + '" data-win="' + k + '" data-tip="' + esc(BY[k].repo) + '" aria-pressed="' + on + '">' +
-        '<svg class="ic"><use href="#i-' + (k === 'slam' ? 'star' : 'folder') + '"/></svg><span class="tbw-l">' + esc(BY[k].repo) + '</span></button>';
+        '<svg class="ic"><use href="#i-' + (k === 'slam' ? 'star' : 'folder') + '"/></svg><span class="tbw-l">' + esc(BY[k].name) + '</span></button>';
     }).join('');
   }
   // Move focus to whatever is now on top.
@@ -464,12 +473,11 @@
 
   /* ---------- Start menu ---------- */
   var start = $('#start'), startBtn = $('#start-btn'), stQ = $('#st-q'), stGrid = $('#st-grid'), stEmpty = $('#st-empty');
-  var PINS = ALL.map(function (p) { return { label: p.repo, icon: p.id === 'slam' ? 'star' : 'folder', open: p.id, keys: p.id + ' ' + p.title }; }).concat([
+  var PINS = ALL.map(function (p) { return { label: p.name, tip: p.repo, icon: p.id === 'slam' ? 'star' : 'folder', open: p.id, keys: p.id + ' ' + p.repo + ' ' + p.title }; }).concat([
     { label: 'Terminal', icon: 'terminal', term: true, keys: 'terminal shell commands' },
     { label: 'Résumé', icon: 'pdf', href: RESUME, keys: 'resume cv pdf' },
     { label: 'Contact', icon: 'person', cmd: 'contact', keys: 'contact email linkedin github' },
     { label: 'Skills', icon: 'code', cmd: 'skills', keys: 'skills languages networking tools' },
-    { label: 'LeetCode', icon: 'leetcode', cmd: 'leetcode', keys: 'leetcode problems dsa' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/Rithvikmukka', keys: 'github code' },
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/Rithvik-Mukka', keys: 'linkedin' },
     { label: 'Study notes', icon: 'notes', href: 'https://rithvikmukka.github.io/interview-hub/', keys: 'study notes interview hub' }
@@ -477,7 +485,7 @@
   stGrid.innerHTML = PINS.map(function (it, i) {
     var inner = '<svg class="ic"><use href="#i-' + it.icon + '"/></svg><span>' + esc(it.label) + '</span>';
     return it.href ? '<a class="st-app" data-i="' + i + '" href="' + it.href + '" target="_blank" rel="noopener" title="' + esc(it.label) + '">' + inner + '</a>'
-      : '<button type="button" class="st-app" data-i="' + i + '" title="' + esc(it.label) + '"' +
+      : '<button type="button" class="st-app" data-i="' + i + '" title="' + esc(it.tip || it.label) + '"' +
         (it.open ? ' data-open="' + it.open + '"' : it.cmd ? ' data-cmd="' + it.cmd + '"' : ' data-term') + '>' + inner + '</button>';
   }).join('');
   function openStart() {
@@ -570,7 +578,8 @@
   /* ---------- LeetCode counts (data/leetcode.json is refreshed daily by a GitHub Action) ---------- */
   if (window.fetch) {
     fetch('data/leetcode.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (d && typeof d.solved === 'number') LC = d;
+      function n(v) { v = Number(v); return isFinite(v) && v >= 0 ? Math.floor(v) : null; }
+      if (d && n(d.solved) !== null) LC = { solved: n(d.solved), easy: n(d.easy) || 0, medium: n(d.medium) || 0, hard: n(d.hard) || 0 };
     }).catch(function () {});
   }
 
@@ -584,7 +593,8 @@
       if (i <= word.length) { input.value = word.slice(0, i++); setTimeout(type, i === 1 ? 350 : 70); return; }
       input.value = ''; run(word); done();
     })();
-    function done() { if (!touch) input.focus({ preventScroll: true }); fromHash(); }
+    // On short screens the first answer is taller than the terminal: show it from the top, name first.
+    function done() { screen.scrollTop = 0; if (!touch) input.focus({ preventScroll: true }); fromHash(); }
   }
   boot();
 })();

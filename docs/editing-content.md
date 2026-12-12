@@ -55,7 +55,7 @@ Replace `assets/RithvikMukka_Resume.pdf` with a new file of the same name. **Rem
 
 - Email: `EMAIL` in `assets/portfolio.js` and the `<noscript>` text in `index.html`.
 - GitHub, LinkedIn and LeetCode links: the taskbar in `index.html` and the `contact` command in the script.
-- The status in the taskbar tray ("Open to roles") and in `about`.
+- The status: the taskbar tray, the Start menu footer, the `<noscript>` summary and `about` (currently "Open to internships, and full-time roles from 2027").
 - Skills: the `skills` command. Education, award and publication: the `education` command.
 
 ## LeetCode counts
