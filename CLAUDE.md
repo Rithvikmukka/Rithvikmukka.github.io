@@ -10,6 +10,7 @@ An interactive terminal on a Windows-style desktop.
 - **First screen**: `about` prints the name (the page's only `<h1>`), the status line, the final-year project, and three highlights from team projects with their headline results. It must fit a 1366×768 screen without scrolling.
 - **Taskbar** (centred icons, tray with the status "Open to internships and full-time roles" and a clock) is the site navigation. The RM button opens the **Start menu** (`#start`): search, the final-year project as a featured card, pinned projects and links, and an email button. Each open project window gets its own taskbar button (`#tb-wins`); clicking it brings the window to the front or minimises it.
 - **Windows are non-modal**: several can be open at once, cascaded; clicking one brings it to the front, Escape closes the front one. On phones only one is open at a time.
+- **Desktop centrepiece** (`.desk-hero`): shown only while the terminal is minimised or closed. A lock-screen style clock and date, the name, the status, and Open terminal / Projects / Résumé buttons. It follows the terminal in the markup (`.wt[hidden] ~ .desk-hero`); keep it that way.
 - **Desktop icons**: system shortcuts on the left, one icon per project on the right (wide screens only, 1240px and up).
 - **Link preview**: Open Graph and Twitter tags in `<head>` use `assets/og.png` (1200×630, a screenshot of the start-up screen). Retake it when the look changes.
 - On phones (≤700px) the terminal and windows fill the screen above the taskbar; dragging and maximise are off.
